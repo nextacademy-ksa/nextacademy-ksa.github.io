@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "english-primary-5-t1-welcome-unit1",
+      "stage": "primary",
+      "grade": "الخامس الابتدائي",
+      "subject": "english",
+      "title": "Welcome! · Unit 1: Personal Interests",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/english-primary-5-t1-welcome-unit1.pdf",
+      "date": "2026-12-13"
+    },
     {
       "id": "arabic-primary-5-t1-akhlak-wafadil",
       "stage": "primary",
