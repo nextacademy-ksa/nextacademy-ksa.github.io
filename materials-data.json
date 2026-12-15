@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "english-primary-5-t1-unit2-house-designs",
+      "stage": "primary",
+      "grade": "الخامس الابتدائي",
+      "subject": "english",
+      "title": "Unit 2: House Designs",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/english-primary-5-t1-unit2-house-designs.pdf",
+      "date": "2026-12-15"
+    },
     {
       "id": "social-primary-5-t1-units1-4",
       "stage": "primary",
