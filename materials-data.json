@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "english-primary-5-t1-unit3-job-paths",
+      "stage": "primary",
+      "grade": "الخامس الابتدائي",
+      "subject": "english",
+      "title": "Unit 3: Job Paths",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/english-primary-5-t1-unit3-job-paths.pdf",
+      "date": "2026-12-16"
+    },
     {
       "id": "english-primary-5-t1-unit2-house-designs",
       "stage": "primary",
