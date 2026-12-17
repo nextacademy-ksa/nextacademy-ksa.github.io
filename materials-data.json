@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "english-primary-5-t1-unit4-glorious-food",
+      "stage": "primary",
+      "grade": "الخامس الابتدائي",
+      "subject": "english",
+      "title": "Unit 4: Glorious Food",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/english-primary-5-t1-unit4-glorious-food.pdf",
+      "date": "2026-12-17"
+    },
     {
       "id": "english-primary-5-t1-unit3-job-paths",
       "stage": "primary",
