@@ -281,7 +281,7 @@
                 }).join('');
             }
             summary.hidden = false;
-            var bookMsg = 'السلام عليكم، أرغب في حجز حصة في أكاديمية الرؤوف.\n'
+            var bookMsg = 'السلام عليكم، أرغب في حجز حصة في نكست أكاديمي.\n'
                 + 'المرحلة: ' + bookStage.name + '\n'
                 + 'عدد الحصص: ' + ar(bookSessions) + ' في الأسبوع\n'
                 + 'مدة الحصة: ' + ar(bookMinutes) + ' دقيقة\n'
@@ -424,7 +424,7 @@
                     name: (nameField && nameField.value || '').trim(),
                     rating: ratingField ? ratingField.value : '',
                     message: text,
-                    subject: 'رأي جديد من زائر موقع أكاديمية الرؤوف'
+                    subject: 'رأي جديد من زائر موقع نكست أكاديمي'
                 })
             }).then(function (r) { return r.json(); }).then(function (res) {
                 reset();
@@ -513,8 +513,8 @@
                     name: name,
                     phone: phone,
                     page: pageField ? pageField.value : '',
-                    subject: 'طلب مكالمة من زائر موقع أكاديمية الرؤوف',
-                    from_name: 'موقع أكاديمية الرؤوف'
+                    subject: 'طلب مكالمة من زائر موقع نكست أكاديمي',
+                    from_name: 'موقع نكست أكاديمي'
                 })
             }).then(function (r) { return r.json(); }).then(function (res) {
                 idle();
