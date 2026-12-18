@@ -506,6 +506,29 @@
     [data-theme="dark"] .nx-input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
     [data-theme="dark"] .nx-star{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
     [data-theme="dark"] .nx-ok{color:#5fe0a0}
+
+    /* ---- بانر الخصم + عدّاد الملازم (بتصميم الصفحة الجديدة) ---- */
+    .promo-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:12px 18px;border-radius:16px;
+      background:linear-gradient(135deg,rgba(246,207,107,.22),rgba(233,185,73,.10));border:1px solid rgba(233,185,73,.55)}
+    .promo-badge{display:inline-grid;place-items:center;min-width:54px;padding:7px 10px;border-radius:12px;
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2a1d04;font-weight:800}
+    .promo-body{margin:0;font-weight:800;font-size:.98rem;line-height:1.5}
+    .promo-detail{display:block;font-weight:600;color:var(--muted);font-size:.84rem}
+    .promo-cta{margin-inline-start:auto;font-weight:800;color:var(--gold-ink);text-decoration:none;
+      border-bottom:2px solid rgba(233,185,73,.6);padding-bottom:2px}
+    @media (max-width:620px){.promo-cta{margin-inline-start:0}}
+    [data-theme="dark"] .promo-strip{background:linear-gradient(135deg,rgba(246,207,107,.14),rgba(233,185,73,.05));border-color:rgba(233,185,73,.35)}
+    [data-theme="dark"] .promo-detail{color:#a9bcd2}
+    [data-theme="dark"] .promo-cta{color:var(--gold-2)}
+    .mats-strip{margin:18px 0 6px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+    .mats-count{margin:0 0 8px;font-weight:800;font-size:.95rem;color:#fff}
+    .mats-count strong{font-size:1.15rem;color:var(--gold-2)}
+    .mats-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .mats-list li{display:flex;align-items:center;gap:8px;font-size:.9rem;color:#eaf2fb}
+    .mats-list li b{font-weight:800}
+    .mats-list li span:last-child{color:#b9cde3;font-size:.82rem}
+    .aca-docicon{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+      background:rgba(233,185,73,.18);color:var(--gold-2);flex:none}
   </style>
 <link rel="stylesheet" href="ui.css"></head>
 <body>
@@ -537,6 +560,13 @@
       </div>
     </div>
   </header>
+  <div class="wrap">
+    <div class="promo-strip reveal" data-promo>
+      <span class="promo-badge aca-promo__badge">10٪</span>
+      <p class="promo-body aca-promo__body"><strong>خصم 10٪</strong><span class="promo-detail aca-promo__detail">ومش بيتجمع مع خصم الإحالة.</span></p>
+      <a class="promo-cta" href="prices.html">شوف الأسعار</a>
+    </div>
+  </div>
 
   <main id="main">
     <div class="hero" id="top">
@@ -706,6 +736,10 @@
           <h2>ملزمة مجانية جديدة كل يوم</h2>
           <p>ملازم PDF لكل المراحل والمواد، مرتبطة بالمنهج السعودي، لتساعد ابنك على المراجعة والتدريب بين الحصص.</p>
           <div class="booklet-chips"><span>ابتدائي</span><span>متوسط</span><span>ثانوي</span><span>PDF مجاني</span></div>
+          <div class="mats-strip">
+            <p class="mats-count"><strong data-mats-count>٢٠</strong> ملف متاح مجانًا</p>
+            <ul class="mats-list" id="homeMats"></ul>
+          </div>
           <a class="btn btn-gold" href="materials.html" aria-label="ملازم اليوم المجانية">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
             شوف ملزمة اليوم
@@ -1072,6 +1106,29 @@
 <div class="aca-buybar"><a class="aca-buybar__btn" href="trial.html">احجز حصتك المجانية</a></div>
 <script src="theme.js"></script>
 <script src="prices.js"></script>
+<script>
+  (function () {
+    var numEl = document.querySelector("[data-mats-count]");
+    var listEl = document.getElementById("homeMats");
+    if (!numEl && !listEl) return;
+    var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.4" y="3.4" width="12.2" height="17.2" rx="2"/><path d="M9.6 8.6h6M9.6 12h6M9.6 15.4h3.6"/><path d="M3.6 7.4h2.6M3.6 12h2.6M3.6 16.6h2.6"/></svg>';
+    function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]; }); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    fetch("materials-data.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.files || !d.files.length) return;
+      var subs = d.subjects || [];
+      function label(k) { for (var i = 0; i < subs.length; i++) { if (subs[i].key === k) return subs[i].label || k; } return k; }
+      var files = d.files.slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+      if (numEl) numEl.textContent = ar(files.length);
+      if (listEl) {
+        listEl.innerHTML = files.slice(0, 3).map(function (f) {
+          return "<li><span class=\"aca-docicon\">" + ICON + "</span><b>" + esc(f.title) + "</b>" +
+            "<span>" + esc(label(f.subject) + " · " + f.grade) + "</span></li>";
+        }).join("");
+      }
+    }).catch(function () {});
+  })();
+</script>
 <script src="motion.js?v=be5e1f41"></script>
 </body>
 </html>
