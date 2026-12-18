@@ -12,7 +12,7 @@
     var q = new URLSearchParams(location.search);
     var to = q.get('to') === 'secondary' ? '201044796605' : '201035488021';
     var kind = q.get('m');
-    var text = kind === 'price' ? 'السلام عليكم، أرغب في معرفة أسعار الحصص في أكاديمية الرؤوف.' : kind === 'materials' ? 'السلام عليكم، أرغب في معرفة موعد نزول الملازم المجانية في أكاديمية الرؤوف.' : 'السلام عليكم، أرغب في حجز الحصة التجريبية المجانية في أكاديمية الرؤوف.';
+    var text = kind === 'price' ? 'السلام عليكم، أرغب في معرفة أسعار الحصص في نكست أكاديمي.' : kind === 'materials' ? 'السلام عليكم، أرغب في معرفة موعد نزول الملازم المجانية في نكست أكاديمي.' : 'السلام عليكم، أرغب في حجز الحصة التجريبية المجانية في نكست أكاديمي.';
     var url = 'https://wa.me/' + to + '?text=' + encodeURIComponent(text);
     document.getElementById('fallback').href = url;
     location.replace(url);
