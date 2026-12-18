@@ -69,3 +69,6 @@ html[data-theme="dark"] .aca-pricehint__price strong { color: var(--aca-gold-lig
 .aca-pricehint__unit { margin-inline-start: 6px; font-size: 13px; font-weight: 600; opacity: .78; }
 .aca-pricehint__sep { opacity: .5; }
 .aca-pricehint__free { margin: 0; font-size: 14px; font-weight: 600; }
+
+/* ---- الشعار: حلقة خفيفة في الوضع الغامق عشان طبق الشعار الكحلي يبان ---- */
+html[data-theme="dark"] .aca-brand img { box-shadow: 0 0 0 1px rgba(212, 175, 55, .32); }
