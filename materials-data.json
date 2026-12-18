@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "science-thanawi-1-t1-study-of-life",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "science",
+      "title": "الوحدة الأولى: دراسة الحياة",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/science-thanawi-1-t1-study-of-life.pdf",
+      "date": "2026-12-18"
+    },
     {
       "id": "english-primary-5-t1-unit4-glorious-food",
       "stage": "primary",
