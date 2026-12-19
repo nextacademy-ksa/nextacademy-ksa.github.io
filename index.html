@@ -532,7 +532,10 @@
 
     .mats-today{display:inline-block;margin-inline-end:8px;padding:2px 8px;border-radius:999px;
       background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2a1d04;font-size:11px;font-weight:800;flex:none}
-  </style>
+    .nx-select{width:100%;font:inherit;font-size:.95rem;padding:11px 14px;border-radius:14px;
+      border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink)}
+    [data-theme="dark"] .nx-select{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+  </style>  </style>
 <link rel="stylesheet" href="ui.css"></head>
 <body>
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -799,6 +802,10 @@
               </div>
             </div>
             <div class="field">
+              <div class="field-label"><i>3</i> المادة (اختياري)</div>
+              <select id="calcSubject" class="nx-select" data-calc-subject aria-label="المادة"><option value="">كل المواد</option></select>
+            </div>
+            <div class="field">
               <div class="field-label"><i>2</i> كم حصة في الأسبوع؟</div>
               <div class="choice-grid four" role="group" aria-label="عدد الحصص أسبوعيًا">
                 <button class="choice session-choice" type="button" data-sessions="1" aria-pressed="false">حصة<small>أسبوعيًا</small></button>
@@ -1062,8 +1069,11 @@
             promoNote.textContent=PROMO.label+' '+PROMO.percent+'% — وفّرنا '+money(discount);
           }else{promoNote.hidden=true;promoNote.textContent='';}
         }
-        var message='السلام عليكم، أرغب في الاستفسار عن حصص Next Academy.\n'+
+        var subjectEl=document.getElementById('calcSubject');
+        var subjectVal=subjectEl&&subjectEl.value?subjectEl.value:'';
+        var message='السلام عليكم، أرغب في الاستفسار عن حصص نكست أكاديمي.\n'+
           'المرحلة: '+stage.full+'\n'+
+          (subjectVal?'المادة: '+subjectVal+'\n':'')+
           'عدد الحصص: '+sessionLabels[selectedSessions]+'\n'+
           'سعر الساعة: '+money(stage.price)+'\n'+
           'الإجمالي التقديري لمدة '+WEEKS+' أسابيع: '+money(total)+'\n'+
@@ -1085,6 +1095,8 @@
           updateCalculator();
         });
       });
+      var subjectPick=document.getElementById('calcSubject');
+      if(subjectPick)subjectPick.addEventListener('change',updateCalculator);
       document.querySelectorAll('.session-choice').forEach(function(button){
         button.addEventListener('click',function(){
           selectedSessions=Number(button.dataset.sessions);
@@ -1133,6 +1145,7 @@
     }).catch(function () {});
   })();
 </script>
-<script src="motion.js?v=be5e1f41"></script>
+<script src="calc.js"></script>
+<script src="motion.js?v=c37f6bf7"></script>
 </body>
 </html>

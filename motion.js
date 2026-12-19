@@ -215,9 +215,12 @@
 
             var book = calc.querySelector('[data-calc-book]');
             if (book) {
+                var subjectEl = document.getElementById('calcSubject');
+                var subjectVal = subjectEl && subjectEl.value ? subjectEl.value : '';
                 book.href = 'book.html?stage=' + encodeURIComponent(state.stage) +
                     '&sessions=' + state.sessions + '&minutes=' + state.minutes +
-                    '&friends=' + state.friends + '&total=' + q.total;
+                    '&friends=' + state.friends + '&total=' + q.total +
+                    (subjectVal ? '&subject=' + encodeURIComponent(subjectVal) : '');
             }
 
             var note = calc.querySelector('.aca-calc__note');
@@ -226,6 +229,9 @@
                     'خصم الإحالة بيتحسب لما تجيب أصحابك معاك في الحصص. السعر النهائي نأكده معك على واتساب.';
             }
         }
+
+        var subjectPick = document.getElementById('calcSubject');
+        if (subjectPick) subjectPick.addEventListener('change', render);
 
         [].slice.call(calc.querySelectorAll('[data-group]')).forEach(function (button) {
             button.addEventListener('click', function () {
@@ -259,6 +265,7 @@
         var bookSessions = parseInt(query.sessions, 10);
         var bookMinutes = parseInt(query.minutes, 10);
         var bookFriends = parseInt(query.friends, 10) || 0;
+        var bookSubject = query.subject || '';
         // الإجمالي بيتحسب هنا من نفس معادلة الحاسبة، مش بيتاخد من اللينك، عشان محدش يقدر يكتب رقم بإيده.
         var bookQuote = (bookStage && bookSessions > 0 && bookMinutes > 0)
             ? quote(bookStage, bookSessions, bookMinutes, bookFriends) : null;
@@ -269,6 +276,7 @@
                 ['عدد الحصص في الأسبوع', ar(bookSessions) + ' حصص'],
                 ['مدة الحصة', ar(bookMinutes) + ' دقيقة']
             ];
+            if (bookSubject) bookRows.splice(1, 0, ['المادة', bookSubject]);
             if (bookQuote.percent > 0) {
                 bookRows.push(['الإجمالي قبل الخصم', money(bookQuote.gross)]);
                 bookRows.push([bookQuote.discountLabel, '− ' + money(bookQuote.discount)]);
@@ -283,6 +291,7 @@
             summary.hidden = false;
             var bookMsg = 'السلام عليكم، أرغب في حجز حصة في نكست أكاديمي.\n'
                 + 'المرحلة: ' + bookStage.name + '\n'
+                + (bookSubject ? 'المادة: ' + bookSubject + '\n' : '')
                 + 'عدد الحصص: ' + ar(bookSessions) + ' في الأسبوع\n'
                 + 'مدة الحصة: ' + ar(bookMinutes) + ' دقيقة\n'
                 + 'الإجمالي الشهري: ' + ar(bookTotal) + ' ' + pricing.currency + '\n'
