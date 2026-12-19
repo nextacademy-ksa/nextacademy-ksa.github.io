@@ -529,6 +529,9 @@
     .mats-list li span:last-child{color:#b9cde3;font-size:.82rem}
     .aca-docicon{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
       background:rgba(233,185,73,.18);color:var(--gold-2);flex:none}
+
+    .mats-today{display:inline-block;margin-inline-end:8px;padding:2px 8px;border-radius:999px;
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2a1d04;font-size:11px;font-weight:800;flex:none}
   </style>
 <link rel="stylesheet" href="ui.css"></head>
 <body>
@@ -1121,8 +1124,9 @@
       var files = d.files.slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
       if (numEl) numEl.textContent = ar(files.length);
       if (listEl) {
-        listEl.innerHTML = files.slice(0, 3).map(function (f) {
-          return "<li><span class=\"aca-docicon\">" + ICON + "</span><b>" + esc(f.title) + "</b>" +
+        listEl.innerHTML = files.slice(0, 3).map(function (f, i) {
+          var badge = i === 0 ? '<span class="mats-today">ملزمة اليوم</span>' : '';
+          return "<li>" + badge + "<span class=\"aca-docicon\">" + ICON + "</span><b>" + esc(f.title) + "</b>" +
             "<span>" + esc(label(f.subject) + " · " + f.grade) + "</span></li>";
         }).join("");
       }
