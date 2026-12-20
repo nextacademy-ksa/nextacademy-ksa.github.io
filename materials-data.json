@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,30 @@
     }
   ],
   "files": [
+    {
+      "id": "chem-thanawi-1-t1-matter-properties",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "chemistry",
+      "title": "الفصل الثاني: المادة — الخواص والتغيرات",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/chem-thanawi-1-t1-matter-properties.pdf",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "math-mutawassit-2-t1-rational-numbers",
+      "stage": "middle",
+      "grade": "الثاني المتوسط",
+      "subject": "math",
+      "title": "الوحدة الأولى: الجبر — الأعداد النسبية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/math-mutawassit-2-t1-rational-numbers.pdf",
+      "date": "2026-12-19"
+    },
     {
       "id": "science-thanawi-1-t1-study-of-life",
       "stage": "high",
