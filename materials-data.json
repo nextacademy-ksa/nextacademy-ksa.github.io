@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "english-mutawassit-1-t1-unit1-greetings",
+      "stage": "middle",
+      "grade": "الأول المتوسط",
+      "subject": "english",
+      "title": "Unit 1: Good Morning!",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/english-mutawassit-1-t1-unit1-greetings.pdf",
+      "date": "2026-12-22"
+    },
     {
       "id": "science-mutawassit-3-t1-nature-of-science",
       "stage": "middle",
