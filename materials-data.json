@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "arabic-thanawi-1-t1-unit1-jumla-arabia",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "arabic",
+      "title": "الوحدة الأولى: الجملة العربية الأساسية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/arabic-thanawi-1-t1-unit1-jumla-arabia.pdf",
+      "date": "2026-12-23"
+    },
     {
       "id": "english-mutawassit-1-t1-unit1-greetings",
       "stage": "middle",
