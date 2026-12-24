@@ -863,10 +863,11 @@
           <h2>ملزمة مجانية جديدة كل يوم</h2>
           <p>ملازم PDF لكل المراحل والمواد، مرتبطة بالمنهج السعودي، لتساعد ابنك على المراجعة والتدريب بين الحصص.</p>
           <div class="booklet-chips"><span>ابتدائي</span><span>متوسط</span><span>ثانوي</span><span>PDF مجاني</span></div>
-          <a class="btn btn-gold" href="#" aria-label="تحميل ملزمة اليوم">
+          <a class="btn btn-gold" href="materials.html" aria-label="تحميل ملزمة اليوم">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
             حمّل ملزمة اليوم
           </a>
+        <div class="home-mats" style="margin-top:18px"><p style="margin:0 0 10px;font-weight:700"><strong data-mats-count>٢٥</strong> ملف متاح مجانًا</p><ul id="homeMats" style="list-style:none;margin:0;padding:0;display:grid;gap:10px"></ul></div>
           <div class="pdf-stack" aria-hidden="true">
             <div class="pdf-page">
               <span class="pdf-badge">PDF</span>
@@ -1392,5 +1393,27 @@
       .price-chip{position:relative;inset:auto;top:auto;transform:none;display:inline-block;margin:0 0 10px;animation:none;font-size:.9rem}
     }
   </style>
+
+<script>
+  (function () {
+    var numEl = document.querySelector("[data-mats-count]");
+    var listEl = document.getElementById("homeMats");
+    if (!numEl && !listEl) return;
+    function ar(n){return String(n).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d];});}
+    function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    fetch("materials-data.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!d.files||!d.files.length) return;
+      var subs=d.subjects||[];
+      function label(k){for(var i=0;i<subs.length;i++){if(subs[i].key===k)return subs[i].label||k;}return k;}
+      var files=d.files.slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+      if(numEl) numEl.textContent=ar(files.length);
+      if(listEl) listEl.innerHTML=files.slice(0,3).map(function(f,i){
+        var badge=i===0?'<span style="background:#e9b949;color:#2a1d04;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:800;margin-inline-end:6px">ملزمة اليوم</span>':'';
+        return '<li style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px">'+badge+
+          '<b style="display:block">'+esc(f.title)+'</b><span style="opacity:.8;font-size:.86rem">'+esc(label(f.subject)+" · "+f.grade)+'</span></li>';
+      }).join("");
+    }).catch(function(){});
+  })();
+</script>
 </body>
 </html>
