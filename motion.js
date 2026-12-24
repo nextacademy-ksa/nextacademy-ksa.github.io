@@ -566,4 +566,31 @@
         out.textContent = ar(stage.rate) + ' ' + (pricing.currency || 'ريال');
         box.hidden = false;
     });
+
+    /* ---- عدّاد ضغطات أزرار الحجز (بدون كوكيز وبدون بيانات شخصية) ----
+       كل ضغطة على زر «احجز الحصة المجانية» أو أي لينك واتساب بتزيد عدّاد.
+       القراءة: https://abacus.jasoncameron.dev/get/nextacademyksa/<المفتاح>
+       المفاتيح: cta-trial (كل الأزرار) · cta-hero · cta-nav · cta-sticky · cta-page */
+    var CTA_BASE = 'https://abacus.jasoncameron.dev/hit/nextacademyksa/';
+    function ctaBump(key) {
+        var url = CTA_BASE + key;
+        try {
+            if (window.fetch) {
+                fetch(url, { mode: 'no-cors', keepalive: true, cache: 'no-store' }).catch(function () {});
+                return;
+            }
+        } catch (e) {}
+        try { (new Image()).src = url + '?t=' + Date.now(); } catch (e) {}
+    }
+    document.addEventListener('click', function (ev) {
+        var el = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+        if (!el) return;
+        var href = el.getAttribute('href') || '';
+        if (!(el.classList.contains('trial-wa') || /wa\.me|trial\.html/.test(href))) return;
+        ctaBump('cta-trial');
+        if (el.closest('.hero, #hero')) ctaBump('cta-hero');
+        else if (el.classList.contains('nav-cta')) ctaBump('cta-nav');
+        else if (el.classList.contains('mobile-cta') || el.closest('#stickyCta')) ctaBump('cta-sticky');
+        else ctaBump('cta-page');
+    }, true);
 })();
