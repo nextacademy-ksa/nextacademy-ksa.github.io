@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="دروس خصوصية على زوم في مناهج السعودية لكل المراحل والمواد: ابتدائي ومتوسط وثانوي. حصة تجريبية مجانية قبل أي دفع، وملازم PDF مجانية لكل مادة.">
+  <link rel="icon" href="favicon.png">
+  <title>مناهج سعودية أونلاين مع حصة تجريبية مجانية | نكست أكاديمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:light dark;
+      --navy-950:#041426;
+      --navy-900:#071d38;
+      --navy-800:#0a2a4f;
+      --navy-700:#123d6d;
+      --gold:#e9b949;
+      --gold-2:#f6cf6b;
+      --gold-ink:#7a5410;
+      --bg:#f5f8fc;
+      --surface:#ffffff;
+      --surface-2:#eef4fb;
+      --ink:#10243e;
+      --muted:#5b6d84;
+      --line:#dbe6f2;
+      --teal:#0e9f8a;
+      --red:#e5484d;
+      --shadow:0 24px 60px rgba(7,29,56,.14);
+      --shadow-sm:0 10px 30px rgba(7,29,56,.10);
+      --radius:24px;
+      --header-bg:rgba(255,255,255,.88);
+    }
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        --bg:#050f1e;
+        --surface:#0a1d34;
+        --surface-2:#0e2747;
+        --ink:#f2f7fd;
+        --muted:#a9bcd2;
+        --line:#1d3a5c;
+        --header-bg:rgba(5,15,30,.88);
+        --shadow:0 24px 60px rgba(0,0,0,.38);
+        --shadow-sm:0 10px 30px rgba(0,0,0,.30);
+      }
+    }
+    :root[data-theme="dark"]{
+      --bg:#050f1e;
+      --surface:#0a1d34;
+      --surface-2:#0e2747;
+      --ink:#f2f7fd;
+      --muted:#a9bcd2;
+      --line:#1d3a5c;
+      --header-bg:rgba(5,15,30,.88);
+      --shadow:0 24px 60px rgba(0,0,0,.38);
+      --shadow-sm:0 10px 30px rgba(0,0,0,.30);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{
+      margin:0;
+      font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.75;
+      overflow-x:hidden;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    }
+    a{color:inherit}
+    button{font:inherit}
+    button,a,summary{min-height:44px}
+    :focus-visible{outline:3px solid rgba(233,185,73,.75);outline-offset:3px;border-radius:10px}
+    .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+    .skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:100;background:var(--gold);color:#231a05;padding:10px 16px;border-radius:12px;font-weight:700}
+    .skip:focus{top:12px}
+
+    /* Header */
+    .site-header{
+      position:sticky;top:0;z-index:50;
+      background:var(--header-bg);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{min-height:72px;display:flex;align-items:center;gap:28px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+    .brand-mark{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 8px 16px rgba(7,29,56,.22))}
+    .brand-text{line-height:1.25}
+    .brand-text strong{display:block;font-size:1.05rem;letter-spacing:.01em}
+    .brand-text span{display:block;color:var(--muted);font-size:.82rem}
+    .nav-links{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+    .nav-links a{
+      display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;
+      text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;
+    }
+    .nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .nav-actions .mobile-cta{display:none}
+    .theme-btn{
+      width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+      background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+    }
+    .theme-btn svg{width:21px;height:21px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      min-height:52px;padding:12px 24px;border-radius:16px;border:1px solid transparent;
+      text-decoration:none;font-weight:800;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+      text-align:center;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2a1d04;box-shadow:0 14px 28px rgba(233,185,73,.28)}
+    .btn-gold:hover{box-shadow:0 18px 34px rgba(233,185,73,.36)}
+    .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+    .btn-ghost:hover{background:rgba(255,255,255,.15)}
+    .btn-navy{background:var(--navy-800);color:#fff}
+    .btn-outline{background:var(--surface);border-color:var(--line);color:var(--ink)}
+    .btn-small{min-height:46px;padding:9px 18px;border-radius:13px;font-size:.94rem}
+    .btn svg{width:20px;height:20px;flex:0 0 auto}
+
+    /* Hero */
+    .hero{
+      position:relative;isolation:isolate;overflow:hidden;color:#fff;
+      background:
+        radial-gradient(circle at 88% 8%,rgba(233,185,73,.28),transparent 30rem),
+        radial-gradient(circle at 8% 92%,rgba(14,159,138,.20),transparent 28rem),
+        linear-gradient(135deg,var(--navy-950),var(--navy-800) 58%,#0d3768);
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;z-index:-1;opacity:.34;
+      background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+      background-size:54px 54px;
+      mask-image:linear-gradient(to bottom,black,transparent 88%);
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,.92fr);
+      gap:44px;align-items:center;padding:72px 0 78px;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
+      background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+      color:#dceafa;font-size:.92rem;font-weight:600;
+    }
+    .live-dot{width:9px;height:9px;border-radius:50%;background:#35d0a5;box-shadow:0 0 0 6px rgba(53,208,165,.16);animation:pulse 2.2s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(53,208,165,.20)}50%{box-shadow:0 0 0 9px rgba(53,208,165,.05)}}
+    h1{
+      margin:24px 0 18px;font-size:clamp(2.25rem,4.4vw,3.55rem);
+      line-height:1.38;letter-spacing:-.02em;font-weight:800;
+    }
+    h1 .gold{color:var(--gold-2)}
+    h1 .underline{position:relative}
+    h1 .underline::after{
+      content:"";position:absolute;inset-inline:0;bottom:.02em;height:.16em;border-radius:999px;
+      background:rgba(233,185,73,.42);z-index:-1;
+    }
+    .hero-lead{margin:0;color:#c7d8ec;font-size:clamp(1.02rem,1.6vw,1.18rem);max-width:38em}
+    .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
+    .hero-points li{
+      display:flex;gap:10px;align-items:flex-start;padding:14px;
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;
+      font-weight:700;line-height:1.55;font-size:.95rem;
+    }
+    .point-icon{
+      width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;
+      background:rgba(233,185,73,.18);color:var(--gold-2);
+    }
+    .point-icon svg{width:19px;height:19px}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+    .hero-cta .btn{min-width:205px}
+    .hero-note{margin:16px 0 0;color:#9fb6d1;font-size:.92rem}
+
+    /* Zoom mockup */
+    .zoom-scene{position:relative;padding:42px 8px 58px}
+    .zoom-window{
+      position:relative;background:#0b1f3a;border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;box-shadow:0 34px 80px rgba(0,0,0,.38);overflow:hidden;
+      transform:rotate(-.4deg);
+    }
+    .zoom-top{
+      min-height:54px;display:flex;align-items:center;gap:12px;padding:10px 16px;
+      background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .window-dots{display:flex;gap:7px;direction:ltr}
+    .window-dots i{width:11px;height:11px;border-radius:50%;display:block}
+    .window-dots i:nth-child(1){background:#ff6b6b}.window-dots i:nth-child(2){background:#f6cf6b}.window-dots i:nth-child(3){background:#35d0a5}
+    .zoom-title{font-weight:700;font-size:.94rem;color:#eaf2fd}
+    .zoom-live{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;background:rgba(229,72,77,.16);color:#ffb3b6;border:1px solid rgba(229,72,77,.35);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+    .zoom-live i{width:7px;height:7px;border-radius:50%;background:#ff6b6b;display:block}
+    .zoom-body{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;padding:14px}
+    .whiteboard{
+      position:relative;min-height:330px;border-radius:20px;overflow:hidden;color:var(--navy-900);
+      background:
+        linear-gradient(rgba(18,61,109,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(18,61,109,.07) 1px,transparent 1px),
+        #f8fbff;
+      background-size:28px 28px;
+      padding:24px;
+    }
+    .board-label{display:inline-flex;background:#e8f1fc;color:var(--navy-700);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:800}
+    .board-title{margin:14px 0 4px;font-size:1.35rem;line-height:1.5;font-weight:800}
+    .board-eq{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;direction:ltr;text-align:right;line-height:1.35;margin:8px 0}
+    .board-eq b{color:#b47b08}
+    .board-note{margin:0;color:#526b88;font-size:.94rem;max-width:19em}
+    .fraction-art{position:absolute;inset-inline-end:18px;bottom:66px;width:128px;height:92px}
+    .teacher-tile{
+      position:absolute;inset-inline-start:16px;bottom:16px;display:flex;align-items:center;gap:10px;
+      background:rgba(7,29,56,.92);color:#fff;border-radius:16px;padding:8px 12px 8px 16px;
+      box-shadow:0 14px 30px rgba(7,29,56,.25);
+    }
+    .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+    .avatar svg{width:100%;height:100%}
+    .teacher-tile strong{display:block;line-height:1.35;font-size:.92rem}
+    .teacher-tile span{display:block;color:#b9cce2;font-size:.78rem;line-height:1.35}
+    .zoom-side{display:grid;gap:12px;align-content:start}
+    .student-tile,.chat-card{border-radius:18px;padding:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+    .student-tile{text-align:center}
+    .student-tile .avatar{width:58px;height:58px;margin:2px auto 7px}
+    .student-tile strong{display:block;line-height:1.4}
+    .student-tile span{color:#a9c0da;font-size:.8rem}
+    .chat-card{font-size:.86rem;line-height:1.65;color:#dceafa}
+    .chat-card strong{color:var(--gold-2);display:block;margin-bottom:3px}
+    .zoom-controls{
+      display:flex;justify-content:center;gap:12px;padding:4px 14px 18px;
+    }
+    .control{
+      width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+      background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.13);
+    }
+    .control svg{width:22px;height:22px}
+    .control.end{background:var(--red);width:64px;border-radius:999px}
+    .report-card{
+      position:absolute;z-index:2;inset-inline-end:-4px;bottom:0;width:min(285px,78%);
+      display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--navy-900);
+      border-radius:20px;padding:15px 17px;box-shadow:0 24px 50px rgba(0,0,0,.30);
+      animation:floaty 5s ease-in-out infinite;
+    }
+    .report-card .check{width:40px;height:40px;flex:0 0 auto;border-radius:13px;background:#e2f6f0;color:#087f6d;display:grid;place-items:center}
+    .report-card .check svg{width:22px;height:22px}
+    .report-card strong{display:block;line-height:1.45}
+    .report-card span{display:block;color:#5b6d84;font-size:.86rem;line-height:1.55}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .price-chip{
+      position:absolute;z-index:2;top:2px;inset-inline-start:22px;background:var(--gold);color:#2a1d04;
+      border-radius:16px;padding:9px 15px;font-weight:800;box-shadow:0 18px 36px rgba(0,0,0,.26);transform:rotate(2deg);
+    }
+    .price-chip small{display:block;font-weight:600;line-height:1.3}
+    .hero-facts{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1px;overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.14);
+      margin-bottom:34px;
+    }
+    .hero-facts div{background:rgba(4,20,38,.42);padding:16px 20px;text-align:center}
+    .hero-facts strong{display:block;color:var(--gold-2);font-size:1.08rem}
+    .hero-facts span{color:#bfd1e7;font-size:.9rem}
+
+    /* Sections */
+    section{padding:78px 0}
+    .section-head{max-width:720px;margin-bottom:34px}
+    .section-head.center{margin-inline:auto;text-align:center}
+    .kicker{color:#a87508;font-weight:800;font-size:.95rem;margin:0 0 6px}
+    :root[data-theme="dark"] .kicker{color:var(--gold-2)}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kicker{color:var(--gold-2)}}
+    h2{margin:0;font-size:clamp(1.75rem,3.6vw,2.65rem);line-height:1.45;letter-spacing:-.02em}
+    .section-head p{margin:10px 0 0;color:var(--muted);font-size:1.03rem}
+
+    .stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+    .stage-card{
+      position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+      border-radius:28px;padding:28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    }
+    .stage-card::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--accent)}
+    .stage-card.featured{transform:translateY(-10px);border-color:rgba(233,185,73,.65);box-shadow:var(--shadow)}
+    .stage-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .stage-icon{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink)}
+    .stage-icon svg{width:30px;height:30px}
+    .stage-tag{background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:800}
+    .stage-card h3{margin:20px 0 4px;font-size:1.45rem;line-height:1.45}
+    .stage-card>p{margin:0;color:var(--muted)}
+    .price-row{display:flex;align-items:baseline;gap:8px;margin:24px 0 4px}
+    .price{font-size:3rem;line-height:1;font-weight:800;color:var(--navy-800);letter-spacing:-.04em}
+    :root[data-theme="dark"] .price{color:#fff}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:#fff}}
+    .price-unit{color:var(--muted);font-weight:700}
+    .stage-actions{display:grid;gap:10px;margin-top:auto;padding-top:24px}
+    .subjects{
+      display:none;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);
+    }
+    .subjects.open{display:flex}
+    .subjects span{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+    .text-btn{
+      border:0;background:transparent;color:#9a6b07;font-weight:800;cursor:pointer;padding:8px 4px;
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    }
+    :root[data-theme="dark"] .text-btn{color:var(--gold-2)}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .text-btn{color:var(--gold-2)}}
+    .text-btn svg{width:18px;height:18px;transition:transform .2s ease}
+    .text-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+    .split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:stretch}
+    .booklet{
+      position:relative;overflow:hidden;border-radius:30px;padding:34px;color:#fff;
+      background:radial-gradient(circle at 10% 0,rgba(233,185,73,.30),transparent 20rem),linear-gradient(145deg,var(--navy-900),var(--navy-700));
+      box-shadow:var(--shadow);
+    }
+    .booklet h2{font-size:clamp(1.65rem,3vw,2.25rem)}
+    .booklet p{color:#c7d8ec;margin:12px 0 22px;max-width:30em}
+    .booklet-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .booklet-chips span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px;font-size:.88rem}
+    .pdf-stack{position:absolute;inset-inline-end:28px;bottom:-34px;width:150px;height:190px;transform:rotate(-7deg);opacity:.96}
+    .pdf-page{position:absolute;inset:0;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 24px 44px rgba(0,0,0,.28);padding:20px 18px;color:var(--navy-900)}
+    .pdf-page::before{content:"";position:absolute;inset:10px auto auto -12px;width:100%;height:100%;background:#dbe8f7;border-radius:14px;z-index:-1;transform:rotate(5deg)}
+    .pdf-badge{display:inline-block;background:#ffe9e9;color:#b4232a;border-radius:8px;padding:1px 8px;font-weight:800;font-size:.78rem;direction:ltr}
+    .pdf-lines{margin-top:18px;display:grid;gap:9px}
+    .pdf-lines i{display:block;height:8px;border-radius:99px;background:#d7e3f1}
+    .pdf-lines i:nth-child(2){width:78%}.pdf-lines i:nth-child(3){width:88%}.pdf-lines i:nth-child(4){width:58%;background:var(--gold)}
+    .steps-card{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:34px;box-shadow:var(--shadow-sm)}
+    .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+    .steps li{position:relative;display:grid;grid-template-columns:52px 1fr;gap:16px;padding-bottom:26px}
+    .steps li:last-child{padding-bottom:0}
+    .steps li::before{content:"";position:absolute;top:54px;bottom:2px;inset-inline-start:25px;width:2px;background:linear-gradient(var(--gold),var(--line))}
+    .steps li:last-child::before{display:none}
+    .step-num{
+      width:52px;height:52px;border-radius:17px;display:grid;place-items:center;z-index:1;
+      background:var(--navy-800);color:var(--gold-2);font-weight:800;font-size:1.05rem;
+      box-shadow:0 10px 22px rgba(7,29,56,.18);
+    }
+    .steps h3{margin:2px 0 2px;font-size:1.12rem}
+    .steps p{margin:0;color:var(--muted)}
+
+    .calc-section{background:var(--surface-2);border-block:1px solid var(--line)}
+    .calc-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:24px;align-items:start}
+    .calc-panel,.calc-summary{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:32px;box-shadow:var(--shadow-sm)}
+    .field{margin-bottom:28px}
+    .field:last-child{margin-bottom:0}
+    .field-label{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:13px}
+    .field-label i{width:28px;height:28px;border-radius:9px;background:rgba(233,185,73,.20);color:#96690a;display:grid;place-items:center;font-style:normal;font-size:.9rem}
+    .choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+    .choice-grid.four{grid-template-columns:repeat(4,1fr)}
+    .choice{
+      border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;
+      padding:14px 10px;cursor:pointer;font-weight:800;transition:border-color .18s,background .18s,transform .18s;
+    }
+    .choice small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+    .choice:hover{transform:translateY(-2px);border-color:rgba(233,185,73,.8)}
+    .choice[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff;box-shadow:0 14px 28px rgba(7,29,56,.20)}
+    .choice[aria-pressed="true"] small{color:var(--gold-2)}
+    .calc-summary{position:sticky;top:96px;background:linear-gradient(160deg,var(--navy-900),var(--navy-700));color:#fff;border:0;box-shadow:var(--shadow)}
+    .calc-summary h3{margin:0 0 4px;font-size:1.25rem}
+    .calc-summary>p{margin:0;color:#bfd1e7}
+    .summary-lines{margin:24px 0;border-block:1px solid rgba(255,255,255,.16);padding:18px 0;display:grid;gap:11px}
+    .summary-lines div{display:flex;justify-content:space-between;gap:16px;color:#d7e5f4}
+    .summary-lines strong{color:#fff}
+    .total-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .total-row span{color:#bfd1e7;font-weight:700}
+    .total{font-size:2.65rem;line-height:1.1;font-weight:800;color:var(--gold-2);white-space:nowrap}
+    .total small{font-size:1rem;color:#fff}
+    .wa-btn{width:100%;background:#22c15e;color:#062b16;box-shadow:0 16px 32px rgba(34,193,94,.25)}
+    .wa-btn:hover{background:#2bd36b}
+    .calc-note{margin:14px 0 0;color:#a9c0da;font-size:.88rem;text-align:center}
+
+    .faq-list{display:grid;gap:12px;max-width:860px;margin-inline:auto}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+    summary{
+      cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:18px 22px;font-weight:800;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary::after{
+      content:"+";width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;
+      background:var(--surface-2);color:var(--navy-700);font-size:1.35rem;line-height:1;transition:transform .2s;
+    }
+    :root[data-theme="dark"] summary::after{color:var(--gold-2)}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) summary::after{color:var(--gold-2)}}
+    details[open] summary::after{transform:rotate(45deg)}
+    details p{margin:0;padding:0 22px 20px;color:var(--muted)}
+
+    .final-cta{
+      position:relative;overflow:hidden;border-radius:34px;padding:46px;color:#fff;text-align:center;
+      background:radial-gradient(circle at 50% -20%,rgba(233,185,73,.38),transparent 24rem),linear-gradient(135deg,var(--navy-950),var(--navy-700));
+      box-shadow:var(--shadow);
+    }
+    .final-cta h2{max-width:18em;margin-inline:auto}
+    .final-cta p{color:#c7d8ec;margin:12px auto 26px;max-width:38em}
+    footer{padding:42px 0 110px;border-top:1px solid var(--line);background:var(--surface)}
+    .footer-grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
+    .footer-brand{max-width:360px}
+    .footer-brand p{color:var(--muted);margin:12px 0 0}
+    .footer-contact h3{margin:0 0 10px;font-size:1rem}
+    .phone-links{display:grid;gap:4px}
+    .phone-links a{
+      display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;
+      padding:7px 0;color:var(--ink);
+    }
+    .phone-links svg{width:19px;height:19px;color:#a87508}
+    .phone{direction:ltr;unicode-bidi:isolate}
+    .copyright{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+    .reveal{opacity:1;transform:none}
+
+    @media (max-width:1020px){
+      .hero-grid{grid-template-columns:1fr;gap:38px;padding-top:52px}
+      .hero-copy{max-width:760px}
+      .zoom-scene{max-width:680px;width:100%;margin-inline:auto}
+      .stage-grid{grid-template-columns:1fr 1fr}
+      .stage-card.featured{transform:none}
+      .stage-card:last-child{grid-column:1/-1}
+      .split,.calc-grid{grid-template-columns:1fr}
+      .calc-summary{position:static}
+    }
+    @media (max-width:760px){
+      .wrap{width:calc(100% - 32px)}
+      .nav{min-height:66px;gap:12px}
+      .nav-links{display:none}
+      .nav-actions{margin-inline-start:auto}
+      .nav-actions .nav-cta{display:none}
+      .nav-actions .mobile-cta{display:inline-flex;min-height:44px;padding:8px 14px;font-size:.9rem}
+      .brand-text strong{font-size:.95rem}
+      .brand-text span{display:none}
+      section{padding:58px 0}
+      .hero-grid{padding:42px 0 52px;gap:30px}
+      h1{font-size:2.18rem;line-height:1.42}
+      h1 .underline{white-space:normal}
+      .hero-points{grid-template-columns:1fr;gap:9px}
+      .hero-points li{padding:12px 14px}
+      .hero-cta{display:grid;grid-template-columns:1fr}
+      .hero-cta .btn{width:100%}
+      .zoom-scene{padding:24px 0 42px}
+      .zoom-body{grid-template-columns:1fr}
+      .whiteboard{min-height:300px;padding:20px}
+      .fraction-art{width:104px;height:74px;bottom:78px}
+      .zoom-side{grid-template-columns:1fr 1.25fr}
+      .report-card{inset-inline-end:8px;bottom:2px}
+      .price-chip{top:2px;inset-inline-start:2px}
+      .hero-facts{grid-template-columns:1fr;margin-bottom:26px}
+      .hero-facts div{padding:12px 16px}
+      .stage-grid{grid-template-columns:1fr}
+      .stage-card:last-child{grid-column:auto}
+      .booklet,.steps-card,.calc-panel,.calc-summary{padding:26px 22px}
+      .booklet{padding-bottom:150px}
+      .pdf-stack{inset-inline-end:auto;left:50%;width:138px;transform:translateX(-50%) rotate(-6deg);bottom:-52px}
+      .choice-grid,.choice-grid.four{grid-template-columns:repeat(2,1fr)}
+      .choice-grid .choice:last-child{grid-column:1/-1}
+      .choice-grid.four .choice:last-child{grid-column:auto}
+      .total{font-size:2.25rem}
+      .final-cta{padding:36px 22px}
+      footer{padding-bottom:150px}
+    }
+    @media (max-width:430px){
+      .zoom-side{grid-template-columns:1fr}
+      .chat-card{display:none}
+      .whiteboard{min-height:285px}
+      .board-note{max-width:15em}
+      .fraction-art{opacity:.72}
+      .report-card{width:calc(100% - 16px)}
+      .summary-lines div{align-items:flex-start}
+      .total-row{align-items:flex-end}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+
+    /* ===== Motion layer (trial) ===== */
+    .scroll-progress{position:fixed;top:0;inset-inline:0;height:4px;z-index:80;pointer-events:none;background:transparent}
+    .scroll-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#35d0a5);transform:scaleX(0);transform-origin:right center}
+    .site-header{transition:box-shadow .3s ease}
+    .site-header.scrolled{box-shadow:0 14px 34px rgba(7,29,56,.14)}
+
+    /* Hero entrance */
+    @keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+    @keyframes sceneIn{from{opacity:0;transform:translateY(34px) rotate(1.2deg)}to{opacity:1;transform:none}}
+    .hero-badge{animation:riseIn .7s .05s cubic-bezier(.2,.7,.2,1) both}
+    .hero-copy h1{animation:riseIn .8s .16s cubic-bezier(.2,.7,.2,1) both}
+    .hero-lead{animation:riseIn .8s .28s cubic-bezier(.2,.7,.2,1) both}
+    .hero-points li{animation:riseIn .7s cubic-bezier(.2,.7,.2,1) both}
+    .hero-points li:nth-child(1){animation-delay:.4s}
+    .hero-points li:nth-child(2){animation-delay:.52s}
+    .hero-points li:nth-child(3){animation-delay:.64s}
+    .hero-points li{transition:transform .25s ease,background .25s ease,border-color .25s ease}
+    .hero-points li:hover{transform:translateY(-4px);background:rgba(255,255,255,.13);border-color:rgba(233,185,73,.55)}
+    .hook-rotator{animation:riseIn .8s .74s cubic-bezier(.2,.7,.2,1) both}
+    .hero-cta{animation:riseIn .8s .84s cubic-bezier(.2,.7,.2,1) both}
+    .hero-note{animation:riseIn .8s .94s cubic-bezier(.2,.7,.2,1) both}
+    .zoom-scene{animation:sceneIn 1s .35s cubic-bezier(.2,.7,.2,1) both}
+    .hero-facts{animation:riseIn .9s 1s cubic-bezier(.2,.7,.2,1) both}
+
+    /* Floating geometry in hero */
+    .hero-shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .hero .wrap{position:relative;z-index:1}
+    .hero-shapes i{position:absolute;display:block;opacity:.5}
+    .hero-shapes .ring{width:120px;height:120px;border:2px solid rgba(233,185,73,.35);border-radius:50%;top:8%;inset-inline-start:44%;animation:drift 11s ease-in-out infinite}
+    .hero-shapes .ring2{width:54px;height:54px;border:2px solid rgba(53,208,165,.4);border-radius:50%;bottom:16%;inset-inline-start:3%;animation:drift 9s ease-in-out infinite reverse}
+    .hero-shapes .plus{width:26px;height:26px;top:16%;inset-inline-end:4%;animation:spinSlow 16s linear infinite}
+    .hero-shapes .plus::before,.hero-shapes .plus::after{content:"";position:absolute;background:rgba(246,207,107,.65);border-radius:99px}
+    .hero-shapes .plus::before{inset:11px 0;height:4px}
+    .hero-shapes .plus::after{inset:0 11px;width:4px}
+    .hero-shapes .tri{width:0;height:0;border-inline:17px solid transparent;border-bottom:29px solid rgba(255,255,255,.14);bottom:24%;inset-inline-end:46%;animation:drift 13s ease-in-out infinite}
+    .hero-shapes .dotgrid{width:96px;height:64px;top:52%;inset-inline-start:1.5%;background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.5px);background-size:16px 16px;animation:drift 10s ease-in-out infinite}
+    @keyframes drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+    @keyframes spinSlow{to{transform:rotate(360deg)}}
+
+    /* Rotating hook line */
+    .hook-rotator{
+      display:flex;align-items:center;gap:12px;margin-top:22px;padding:13px 16px;border-radius:16px;
+      background:rgba(233,185,73,.12);border:1px solid rgba(233,185,73,.35);max-width:560px;
+    }
+    .hook-rotator .hook-ic{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;background:var(--gold);color:#2a1d04}
+    .hook-rotator .hook-ic svg{width:20px;height:20px}
+    .hook-text{font-weight:700;line-height:1.55;min-height:1.55em;transition:opacity .35s ease,transform .35s ease}
+    .hook-text.swap{opacity:0;transform:translateY(8px)}
+    .hook-dots{display:flex;gap:6px;margin-inline-start:auto;flex:0 0 auto}
+    .hook-dots button{width:26px;height:26px;min-height:26px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+    .hook-dots button i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);display:block;transition:all .3s ease}
+    .hook-dots button[aria-current="true"] i{width:22px;background:var(--gold-2)}
+
+    /* CTA shine + pulse ring */
+    .btn-gold{position:relative;overflow:hidden;isolation:isolate}
+    .btn-gold::after{
+      content:"";position:absolute;top:0;bottom:0;width:55%;inset-inline-start:-70%;z-index:1;pointer-events:none;
+      background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);
+      animation:shine 3.6s ease-in-out infinite;
+    }
+    @keyframes shine{0%,55%{inset-inline-start:-70%}85%,100%{inset-inline-start:125%}}
+    .hero-cta .btn-gold{animation:ringPulse 2.6s ease-out infinite}
+    @keyframes ringPulse{0%{box-shadow:0 14px 28px rgba(233,185,73,.28),0 0 0 0 rgba(233,185,73,.45)}70%{box-shadow:0 14px 28px rgba(233,185,73,.28),0 0 0 16px rgba(233,185,73,0)}100%{box-shadow:0 14px 28px rgba(233,185,73,.28),0 0 0 0 rgba(233,185,73,0)}}
+
+    /* Live board automation */
+    .zoom-window{transition:transform .35s ease;will-change:transform}
+    .board-swap{transition:opacity .4s ease,transform .4s ease}
+    .board-swap.swap{opacity:0;transform:translateY(10px)}
+    .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .08em}
+    .frac .num{padding:0 .18em}
+    .frac .den{padding:0 .18em;border-top:.09em solid currentColor}
+    .board-progress{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:300px}
+    .board-progress .track{flex:1;height:6px;border-radius:99px;background:#dbe6f2;overflow:hidden}
+    .board-progress .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#0e9f8a);border-radius:99px}
+    .board-dots{display:flex;gap:6px}
+    .board-dots i{width:8px;height:8px;border-radius:99px;background:#c3d4e8;display:block;transition:all .35s ease}
+    .board-dots i.on{width:22px;background:var(--navy-700)}
+    .chat-card{transition:opacity .4s ease,transform .4s ease}
+    .chat-card.swap{opacity:0;transform:translateY(8px)}
+    .price-chip{animation:chipFloat 4.6s ease-in-out infinite}
+    @keyframes chipFloat{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-8px)}}
+    .zoom-live .timer{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+    .zoom-live i{animation:blink 1.6s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+    .control{transition:transform .2s ease,background .2s ease}
+    .zoom-window:hover .control{transform:translateY(-3px)}
+    .zoom-window:hover .control:nth-child(2){transition-delay:.05s}
+    .zoom-window:hover .control:nth-child(3){transition-delay:.1s}
+    .zoom-window:hover .control:nth-child(4){transition-delay:.15s}
+
+    /* Subjects marquee */
+    .marquee{position:relative;z-index:1;overflow:hidden;border-top:1px solid rgba(255,255,255,.14);background:rgba(4,20,38,.45);direction:ltr;padding:14px 0}
+    .marquee-track{display:flex;gap:0;width:max-content;animation:marqueeMove 30s linear infinite}
+    .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+    .marquee-set{display:flex;align-items:center;flex:0 0 auto}
+    .marquee-set span{display:inline-flex;align-items:center;gap:26px;padding-inline-end:26px;font-weight:700;color:#dceafa;white-space:nowrap}
+    .marquee-set span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    .marquee-set span.hot{color:var(--gold-2)}
+    @keyframes marqueeMove{to{transform:translateX(-50%)}}
+
+    /* Scroll reveal (JS-gated so no-JS stays visible) */
+    html.js-anim .reveal{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+    html.js-anim .reveal.in{opacity:1;transform:none}
+    html.js-anim .stage-card.featured.reveal.in{transform:translateY(-10px)}
+    @media (max-width:1020px){html.js-anim .stage-card.featured.reveal.in{transform:none}}
+    html.js-anim .stage-card.reveal.in:hover{transform:translateY(-7px)}
+    html.js-anim .stage-card.featured.reveal.in:hover{transform:translateY(-16px)}
+    @media (max-width:1020px){html.js-anim .stage-card.featured.reveal.in:hover{transform:translateY(-7px)}}
+    #boardEq.long{font-size:clamp(1.3rem,3.2vw,1.85rem)}
+
+    /* Cards & steps life */
+    .stage-card{transition:transform .3s ease,box-shadow .3s ease}
+    .stage-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .stage-card.featured:hover{transform:translateY(-16px)}
+    @media (max-width:1020px){.stage-card.featured:hover{transform:translateY(-7px)}}
+    .stage-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    .stage-card:hover .stage-icon{transform:rotate(-7deg) scale(1.1)}
+    .subjects.open span{animation:chipPop .45s cubic-bezier(.34,1.56,.64,1) both}
+    .subjects.open span:nth-child(2){animation-delay:.06s}.subjects.open span:nth-child(3){animation-delay:.12s}
+    .subjects.open span:nth-child(4){animation-delay:.18s}.subjects.open span:nth-child(5){animation-delay:.24s}
+    .subjects.open span:nth-child(6){animation-delay:.3s}
+    @keyframes chipPop{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
+    .steps li{transition:opacity .4s ease}
+    .step-num{transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+    .steps li.active .step-num{background:var(--gold);color:#2a1d04;transform:scale(1.14) rotate(-5deg);box-shadow:0 14px 28px rgba(233,185,73,.4)}
+    .steps li.active h3{color:#9a6b07}
+    :root[data-theme="dark"] .steps li.active h3{color:var(--gold-2)}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps li.active h3{color:var(--gold-2)}}
+    .pdf-stack{animation:pdfFloat 5.5s ease-in-out infinite}
+    @keyframes pdfFloat{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
+    @media (max-width:760px){
+      @keyframes pdfFloat{0%,100%{transform:translateX(-50%) rotate(-6deg) translateY(0)}50%{transform:translateX(-50%) rotate(-4deg) translateY(-10px)}}
+    }
+    .booklet-chips span{transition:transform .25s ease,background .25s ease}
+    .booklet-chips span:hover{transform:translateY(-3px);background:rgba(233,185,73,.25)}
+
+    /* Calculator feedback */
+    .choice[aria-pressed="true"]{animation:choicePop .4s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes choicePop{0%{transform:scale(.96)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+    .total{display:inline-block}
+    .total.pop{animation:totalPop .5s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes totalPop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+    details[open] p{animation:faqIn .45s ease both}
+    @keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .final-cta::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 42%,rgba(233,185,73,.20) 50%,transparent 58% 100%);animation:spinSlow 14s linear infinite;pointer-events:none}
+    .final-cta>*{position:relative;z-index:1}
+
+    /* Sticky mobile booking bar */
+    .sticky-cta{
+      position:fixed;inset-inline:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      z-index:60;display:none;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;
+      background:rgba(7,29,56,.94);backdrop-filter:blur(14px);color:#fff;border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 22px 44px rgba(0,0,0,.35);
+      transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.25,1.15);
+    }
+    .sticky-cta.show{transform:none}
+    .sticky-cta .sc-text{line-height:1.45;min-width:0}
+    .sticky-cta .sc-text strong{display:block;font-size:.98rem}
+    .sticky-cta .sc-text span{color:#bfd1e7;font-size:.82rem;display:block}
+    .sticky-cta .btn{margin-inline-start:auto;flex:0 0 auto;min-height:50px;padding:10px 18px}
+    @media (max-width:760px){.sticky-cta{display:flex}}
+
+    @media (prefers-reduced-motion:reduce){
+      .marquee-track{animation:none!important;transform:none!important}
+      .hero-shapes{display:none}
+      html.js-anim .reveal{opacity:1;transform:none;transition:none}
+      .sticky-cta{transition:none}
+    }
+
+    /* Whiteboard breathing room for stacked fractions */
+    .whiteboard{min-height:412px;padding-bottom:88px}
+    .board-eq{font-size:clamp(1.6rem,3.4vw,2.15rem)}
+    .board-note{max-width:15.5em}
+    .fraction-art{width:112px;height:80px;bottom:104px}
+    @media (max-width:760px){
+      .whiteboard{min-height:372px}
+      .fraction-art{bottom:112px}
+      .hook-dots{display:none}
+      .hook-text{flex:1}
+    }
+  </style>
+
+  <link rel="canonical" href="https://nextacademy-ksa.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="نكست أكاديمي — دروس أونلاين في المناهج السعودية">
+  <meta property="og:description" content="دروس أونلاين على زوم في المناهج السعودية لكل المواد والمراحل، مع حصة تجريبية مجانية ومعلمين بخبرة في المناهج السعودية.">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:url" content="https://nextacademy-ksa.github.io/">
+  <meta property="og:site_name" content="نكست أكاديمي">
+  <meta property="og:image" content="https://nextacademy-ksa.github.io/media/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="نكست أكاديمي — دروس المناهج السعودية">
+  <meta name="theme-color" content="#0a1c40">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Next Academy — الصفحة الرئيسية">
+        <svg class="brand-mark" viewBox="0 0 52 52" role="img" aria-label="شعار Next Academy">
+          <rect width="52" height="52" rx="15" fill="#071d38"/>
+          <path d="M15 38V14l11 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 15.5 41 26 29 36.5Z" fill="#e9b949"/>
+        </svg>
+        <span class="brand-text"><strong>Next Academy</strong><span>نكست أكاديمي</span></span>
+      </a>
+      <nav class="nav-links" aria-label="أقسام الموقع"><a href="subjects.html">المواد والمراحل</a><a href="prices.html">الأسعار</a><a href="materials.html">الملازم المجانية</a><a href="teachers.html">المدرسون</a><a href="reviews.html">آراء أولياء الأمور</a></nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1Z"/></svg>
+        </button>
+        <a class="btn btn-gold btn-small trial-wa nav-cta" href="https://wa.me/201035488021" target="_blank" rel="noopener">احجز الحصة المجانية</a>
+        <a class="btn btn-gold btn-small trial-wa mobile-cta" href="https://wa.me/201035488021" target="_blank" rel="noopener">حصة مجانية</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="hero-shapes" aria-hidden="true"><i class="ring"></i><i class="ring2"></i><i class="plus"></i><i class="tri"></i><i class="dotgrid"></i></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge"><span class="live-dot" aria-hidden="true"></span> مناهج سعودية · حصص فردية مباشرة عبر Zoom</span>
+            <h1>ابنك يذاكر <span class="gold">المنهج السعودي</span> لايف، لوحده مع المدرس، <span class="underline">من غير ما يطلع من البيت</span></h1>
+            <p class="hero-lead">حصة فردية كاملة لابنك وحده، يشرح فيها المدرس على مستواه، ويتابع تقدمه خطوة بخطوة — وأنت تعرف ما تم في كل حصة.</p>
+
+            <ul class="hero-points">
+              <li>
+                <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                حصة تجريبية مجانية
+              </li>
+              <li>
+                <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+                متابعة بعد كل حصة
+              </li>
+              <li>
+                <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 7.5c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.7-5 3.2-5 1.5-5 3.3 2.2 3 5 3 5-1.3 5-3"/></svg></span>
+                أسعار تبدأ من 20 ريالًا
+              </li>
+            </ul>
+
+
+            <div class="hook-rotator" aria-label="مزايا Next Academy">
+              <span class="hook-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span>
+              <span class="hook-text" id="hookText" aria-live="polite">لولي الأمر: تقرير واضح بعد كل حصة، تعرف فيه ابنك وصل لفين</span>
+              <span class="hook-dots" id="hookDots"></span>
+            </div>
+            <div class="hero-cta">
+              <a class="btn btn-gold trial-wa" href="https://wa.me/201035488021" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                احجز الحصة المجانية
+              </a>
+              <a class="btn btn-ghost" href="#stages">شوف الأسعار</a>
+            </div>
+            <p class="hero-note">ابدأ بالحصة التجريبية، وتعرّف على مستوى ابنك وطريقة الشرح قبل أي التزام.</p>
+          </div>
+
+          <div class="zoom-scene" aria-label="تصور بصري لحصة فردية مباشرة عبر Zoom">
+            <div class="price-chip">20 ريالًا<small>تبدأ أسعار الساعة من</small></div>
+            <div class="zoom-window">
+              <div class="zoom-top">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="zoom-title">Zoom · حصة فردية مباشرة</span>
+                <span class="zoom-live"><i aria-hidden="true"></i> مباشر <span class="timer" id="classTimer">00:00</span></span>
+              </div>
+              <div class="zoom-body">
+                <div class="whiteboard">
+                  <span class="board-label board-swap" id="boardLabel">رياضيات · السبورة التفاعلية</span>
+                  <p class="board-title board-swap" id="boardTitle">جمع الكسور خطوة بخطوة</p>
+                  <p class="board-eq board-swap" id="boardEq"><span class="frac"><span class="num">3</span><span class="den">4</span></span> + <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <b>1</b></p>
+                  <p class="board-note board-swap" id="boardNote">شرح مباشر وتدريب فوري، مع تصحيح الإجابة في نفس اللحظة.</p>
+                  <div class="board-progress" aria-hidden="true"><span class="track"><i id="boardProgress"></i></span><span class="board-dots" id="boardDots"></span></div>
+                  <svg class="fraction-art" viewBox="0 0 150 104" aria-hidden="true">
+                    <circle cx="38" cy="52" r="32" fill="#e8f1fc" stroke="#123d6d" stroke-width="3"/>
+                    <path d="M38 52V20a32 32 0 1 1-32 32Z" fill="#e9b949"/>
+                    <path d="M38 52h32M38 52V20M38 52H6" stroke="#123d6d" stroke-width="3"/>
+                    <text x="79" y="61" font-size="28" font-weight="800" fill="#123d6d">+</text>
+                    <circle cx="119" cy="52" r="27" fill="#e8f1fc" stroke="#123d6d" stroke-width="3"/>
+                    <path d="M119 52V25a27 27 0 0 1 27 27Z" fill="#0e9f8a"/>
+                    <path d="M119 52h27M119 52V25" stroke="#123d6d" stroke-width="3"/>
+                  </svg>
+                  <div class="teacher-tile">
+                    <span class="avatar" aria-hidden="true">
+                      <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#dceafa"/><circle cx="32" cy="24" r="12" fill="#f2c49b"/><path d="M12 64c2-14 10-21 20-21s18 7 20 21Z" fill="#123d6d"/><path d="M20 22c1-9 6-14 12-14s11 5 12 14c-4-5-8-7-12-7s-8 2-12 7Z" fill="#263746"/></svg>
+                    </span>
+                    <span><strong>المدرس</strong><span>يشرح ويتابع مباشرة</span></span>
+                  </div>
+                </div>
+                <div class="zoom-side">
+                  <div class="student-tile">
+                    <span class="avatar" aria-hidden="true">
+                      <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff1cf"/><circle cx="32" cy="25" r="12" fill="#e9ad7d"/><path d="M13 64c2-13 9-20 19-20s17 7 19 20Z" fill="#0e9f8a"/><path d="M20 24c0-9 5-15 12-15s12 6 12 15c-4-6-8-8-12-8s-8 2-12 8Z" fill="#1d2b38"/></svg>
+                    </span>
+                    <strong>الطالب</strong>
+                    <span>حصة فردية 1 إلى 1</span>
+                  </div>
+                  <div class="chat-card" id="chatCard"><strong id="chatTitle">أحسنت!</strong><span id="chatText">جرّب المسألة التالية بنفس الطريقة.</span></div>
+                </div>
+              </div>
+              <div class="zoom-controls" aria-hidden="true">
+                <span class="control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+                <span class="control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+                <span class="control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 20v-6M9 11l3-3 3 3"/></svg></span>
+                <span class="control end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 10c4-3 10-3 14 0l-2 4-4-2a12 12 0 0 1-2 0l-4 2Z"/></svg></span>
+              </div>
+            </div>
+            <div class="report-card">
+              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+              <span><strong>متابعة بعد الحصة</strong><span>يصل ولي الأمر تقرير مختصر بما تم وما يحتاج إلى تدريب.</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-facts" aria-label="معلومات أساسية عن الحصص">
+          <div><strong>كل المراحل والمواد</strong><span>ابتدائي · متوسط · ثانوي</span></div>
+          <div><strong>من حصة إلى 4 حصص</strong><span>أسبوعيًا حسب احتياج الطالب</span></div>
+          <div><strong>40 إلى 120 دقيقة</strong><span>مدة الحصة حسب الهدف والمادة</span></div>
+        </div>
+      </div>
+      <div class="marquee" aria-label="المواد المتاحة: لغتي، رياضيات، علوم، إنجليزي، فيزياء، كيمياء، أحياء، دراسات اجتماعية، لغة عربية">
+        <div class="marquee-track">
+          <div class="marquee-set"><span>لغتي</span><span>رياضيات</span><span>علوم</span><span>إنجليزي</span><span>فيزياء</span><span>كيمياء</span><span>أحياء</span><span>دراسات اجتماعية</span><span>لغة عربية</span><span class="hot">حصة تجريبية مجانية</span></div>
+          <div class="marquee-set" aria-hidden="true"><span>لغتي</span><span>رياضيات</span><span>علوم</span><span>إنجليزي</span><span>فيزياء</span><span>كيمياء</span><span>أحياء</span><span>دراسات اجتماعية</span><span>لغة عربية</span><span class="hot">حصة تجريبية مجانية</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="stages">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">المراحل والأسعار</p>
+          <h2>سعر واضح من أول لحظة، ولكل مرحلة خطتها</h2>
+          <p>اختر مرحلة ابنك، وشاهد المواد المتاحة، ثم احسب تكلفة الشهر قبل الحجز.</p>
+        </div>
+
+        <div class="stage-grid">
+          <article class="stage-card reveal" style="--accent:#0e9f8a;--accent-soft:#e2f6f0;--accent-ink:#087f6d">
+            <div class="stage-top">
+              <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 8h6M9 12h4"/></svg></span>
+              <span class="stage-tag">تأسيس ومتابعة</span>
+            </div>
+            <h3>المرحلة الابتدائية</h3>
+            <p>تأسيس هادئ في القراءة والحساب والمواد الأساسية، بمتابعة قريبة من ولي الأمر.</p>
+            <div class="price-row"><span class="price">20</span><span class="price-unit">ريالًا / ساعة</span></div>
+            <div class="subjects" id="subjects-primary" aria-hidden="true">
+              <span>لغتي</span><span>رياضيات</span><span>علوم</span><span>إنجليزي</span><span>دراسات اجتماعية</span>
+            </div>
+            <div class="stage-actions">
+              <button class="btn btn-outline subjects-toggle" type="button" aria-expanded="false" aria-controls="subjects-primary">شوف المواد</button>
+              <button class="text-btn calc-stage" type="button" data-stage="primary">احسب تكلفة الشهر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            </div>
+          </article>
+
+          <article class="stage-card featured reveal" style="--accent:#e9b949;--accent-soft:#fff3d6;--accent-ink:#8a5f08">
+            <div class="stage-top">
+              <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m6 11V4m6 16v-8m4 8H2"/></svg></span>
+              <span class="stage-tag">بناء المهارات</span>
+            </div>
+            <h3>المرحلة المتوسطة</h3>
+            <p>تقوية الفهم وحل الواجبات والاستعداد للاختبارات، مع تدريب منتظم على أسئلة المنهج.</p>
+            <div class="price-row"><span class="price">25</span><span class="price-unit">ريالًا / ساعة</span></div>
+            <div class="subjects" id="subjects-middle" aria-hidden="true">
+              <span>لغتي</span><span>رياضيات</span><span>علوم</span><span>إنجليزي</span><span>دراسات اجتماعية</span>
+            </div>
+            <div class="stage-actions">
+              <button class="btn btn-navy subjects-toggle" type="button" aria-expanded="false" aria-controls="subjects-middle">شوف المواد</button>
+              <button class="text-btn calc-stage" type="button" data-stage="middle">احسب تكلفة الشهر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            </div>
+          </article>
+
+          <article class="stage-card reveal" style="--accent:#356fb5;--accent-soft:#e8f1fc;--accent-ink:#24598f">
+            <div class="stage-top">
+              <span class="stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></svg></span>
+              <span class="stage-tag">تركيز واستعداد</span>
+            </div>
+            <h3>المرحلة الثانوية</h3>
+            <p>شرح مركز للمواد العلمية والأدبية، ومراجعة منظمة قبل الاختبارات حسب مستوى الطالب.</p>
+            <div class="price-row"><span class="price">35</span><span class="price-unit">ريالًا / ساعة</span></div>
+            <div class="subjects" id="subjects-high" aria-hidden="true">
+              <span>رياضيات</span><span>فيزياء</span><span>كيمياء</span><span>أحياء</span><span>إنجليزي</span><span>لغة عربية</span>
+            </div>
+            <div class="stage-actions">
+              <button class="btn btn-outline subjects-toggle" type="button" aria-expanded="false" aria-controls="subjects-high">شوف المواد</button>
+              <button class="text-btn calc-stage" type="button" data-stage="high">احسب تكلفة الشهر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booklet" style="padding-top:0">
+      <div class="wrap split">
+        <article class="booklet reveal">
+          <p class="kicker" style="color:var(--gold-2)">ملزمة اليوم</p>
+          <h2>ملزمة مجانية جديدة كل يوم</h2>
+          <p>ملازم PDF لكل المراحل والمواد، مرتبطة بالمنهج السعودي، لتساعد ابنك على المراجعة والتدريب بين الحصص.</p>
+          <div class="booklet-chips"><span>ابتدائي</span><span>متوسط</span><span>ثانوي</span><span>PDF مجاني</span></div>
+          <a class="btn btn-gold" href="materials.html" aria-label="تحميل ملزمة اليوم">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            حمّل ملزمة اليوم
+          </a>
+        <div class="home-mats" style="margin-top:18px"><p style="margin:0 0 10px;font-weight:700"><strong data-mats-count>٢٥</strong> ملف متاح مجانًا</p><ul id="homeMats" style="list-style:none;margin:0;padding:0;display:grid;gap:10px"></ul></div>
+          <div class="pdf-stack" aria-hidden="true">
+            <div class="pdf-page">
+              <span class="pdf-badge">PDF</span>
+              <div class="pdf-lines"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="steps-card reveal">
+          <p class="kicker">خطوات المتابعة</p>
+          <h2>من أول حصة، الصورة واضحة لولي الأمر</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <div><h3>تقييم المستوى</h3><p>نتعرف على مستوى الطالب ونقاط القوة والاحتياج في الحصة التجريبية.</p></div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><h3>خطة مناسبة</h3><p>نحدد المادة وعدد الحصص ومدة كل حصة حسب هدف الطالب وجدوله.</p></div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><h3>حصة فردية مباشرة</h3><p>شرح وتدريب وتصحيح فوري عبر Zoom، والطالب وحده مع المدرس.</p></div>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <div><h3>تقرير لولي الأمر</h3><p>متابعة مختصرة بعد الحصة توضح ما تم إنجازه وما يحتاج إلى تدريب.</p></div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="calc-section" id="calculator">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="kicker">حاسبة السعر</p>
+          <h2>احسب تكلفة الشهر في ثوانٍ</h2>
+          <p>اختر المرحلة وعدد الحصص الأسبوعية. الحساب على أساس حصة مدتها ساعة، ولمدة 4 أسابيع.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel reveal">
+            <div class="field">
+              <div class="field-label"><i>1</i> اختر المرحلة الدراسية</div>
+              <div class="choice-grid" role="group" aria-label="المرحلة الدراسية">
+                <button class="choice stage-choice" type="button" data-stage="primary" aria-pressed="true">ابتدائي<small>20 ريالًا / ساعة</small></button>
+                <button class="choice stage-choice" type="button" data-stage="middle" aria-pressed="false">متوسط<small>25 ريالًا / ساعة</small></button>
+                <button class="choice stage-choice" type="button" data-stage="high" aria-pressed="false">ثانوي<small>35 ريالًا / ساعة</small></button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><i>2</i> كم حصة في الأسبوع؟</div>
+              <div class="choice-grid four" role="group" aria-label="عدد الحصص أسبوعيًا">
+                <button class="choice session-choice" type="button" data-sessions="1" aria-pressed="false">حصة<small>أسبوعيًا</small></button>
+                <button class="choice session-choice" type="button" data-sessions="2" aria-pressed="true">حصتان<small>أسبوعيًا</small></button>
+                <button class="choice session-choice" type="button" data-sessions="3" aria-pressed="false">3 حصص<small>أسبوعيًا</small></button>
+                <button class="choice session-choice" type="button" data-sessions="4" aria-pressed="false">4 حصص<small>أسبوعيًا</small></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary reveal" aria-live="polite">
+            <h3>ملخص خطتك</h3>
+            <p id="summaryText">ابتدائي · حصتان أسبوعيًا</p>
+            <div class="summary-lines">
+              <div><span>سعر الساعة</span><strong id="hourlyPrice">20 ريالًا</strong></div>
+              <div><span>عدد حصص الشهر</span><strong id="monthlySessions">8 حصص</strong></div>
+              <div><span>مدة الحساب</span><strong>4 أسابيع</strong></div>
+            </div>
+            <div class="total-row">
+              <span>الإجمالي الشهري</span>
+              <strong class="total"><span id="monthlyTotal">160</span> <small>ريالًا</small></strong>
+            </div>
+            <a class="btn wa-btn" id="whatsappCalc" href="https://wa.me/201035488021" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+              أرسل الخطة عبر واتساب
+            </a>
+            <p class="calc-note">أو ابدأ أولًا بالحصة التجريبية المجانية، ثم قرر الخطة المناسبة.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="kicker">الأسئلة الشائعة</p>
+          <h2>كل ما يحتاج ولي الأمر إلى معرفته</h2>
+        </div>
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>هل الحصة التجريبية مجانية فعلًا؟</summary>
+            <p>نعم، الحصة التجريبية مجانية. هدفها التعرف على مستوى الطالب وطريقة الشرح، ثم اختيار الخطة المناسبة دون التزام مسبق.</p>
+          </details>
+          <details class="reveal">
+            <summary>كيف تتم الحصص؟</summary>
+            <p>الحصص فردية ومباشرة عبر Zoom، فيكون الطالب وحده مع المدرس، مع شرح وتدريب وتصحيح فوري أثناء الحصة.</p>
+          </details>
+          <details class="reveal">
+            <summary>كم عدد الحصص ومدة كل حصة؟</summary>
+            <p>يمكن أن يأخذ الطالب من حصة إلى 4 حصص أسبوعيًا، وتتراوح مدة الحصة بين 40 و120 دقيقة حسب المادة واحتياج الطالب.</p>
+          </details>
+          <details class="reveal">
+            <summary>كيف أعرف مستوى ابني بعد الحصة؟</summary>
+            <p>تصلك متابعة بعد كل حصة توضح ما تم شرحه وتدريبه، وما يحتاج إلى مزيد من الممارسة في الحصص التالية.</p>
+          </details>
+          <details class="reveal">
+            <summary>هل الملازم مجانية؟</summary>
+            <p>نعم، تُتاح ملازم PDF مجانية لكل المراحل والمواد، وتُحدّث بملزمة جديدة كل يوم للمراجعة والتدريب.</p>
+          </details>
+          <details class="reveal">
+            <summary>كيف أحجز؟</summary>
+            <p>اضغط زر الحصة المجانية أو أرسل خطة السعر عبر واتساب، وسنتواصل معك لتحديد المادة والموعد المناسب.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="final-cta reveal">
+          <h2>خلّي أول خطوة سهلة: جرّب حصة مجانية</h2>
+          <p>تعرّف على مستوى ابنك وطريقة الشرح، وشاهد بنفسك كيف تكون الحصة الفردية المباشرة.</p>
+          <a class="btn btn-gold trial-wa" href="https://wa.me/201035488021" target="_blank" rel="noopener">احجز الحصة المجانية الآن</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Next Academy — العودة إلى الأعلى">
+            <svg class="brand-mark" viewBox="0 0 52 52" role="img" aria-label="شعار Next Academy">
+              <rect width="52" height="52" rx="15" fill="#071d38"/>
+              <path d="M15 38V14l11 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M29 15.5 41 26 29 36.5Z" fill="#e9b949"/>
+            </svg>
+            <span class="brand-text"><strong>Next Academy</strong><span>نكست أكاديمي</span></span>
+          </a>
+          <p>دروس فردية مباشرة في المناهج السعودية لكل المراحل والمواد، مع متابعة بعد كل حصة وملازم مجانية.</p>
+        </div>
+        <div class="footer-contact"><h3>روابط سريعة</h3><div class="footer-links"><a href="index.html">الرئيسية</a><a href="subjects.html">المواد والمراحل</a><a href="teachers.html">المدرسون</a><a href="prices.html">الأسعار والحاسبة</a><a href="materials.html">الملازم المجانية</a><a href="reviews.html">آراء أولياء الأمور</a><a href="book.html">احجز حصة تجريبية</a><a href="trial.html">الحصة التجريبية المجانية</a><a href="math-primary.html">رياضيات ابتدائي</a><a href="math-middle.html">رياضيات متوسط</a><a href="math-high.html">رياضيات ثانوي</a><a href="science-middle.html">علوم متوسط</a><a href="science-high.html">علوم ثانوي</a><a href="english-middle.html">إنجليزي متوسط</a><a href="arabic-middle.html">لغتي متوسط</a></div></div><div class="footer-contact">
+          <h3>تواصل معنا</h3>
+          <div class="phone-links">
+            <a href="tel:+201035488021">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              <span class="phone">+20 103 548 8021</span>
+            </a>
+            <a href="tel:+201044796605">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              <span class="phone">+20 104 479 6605</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© <span id="year">2026</span> Next Academy — نكست أكاديمي</span>
+        <span>مناهج سعودية · حصص فردية عبر Zoom</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="sticky-cta" id="stickyCta" aria-label="حجز سريع">
+    <span class="sc-text"><strong>الحصة التجريبية مجانية</strong><span>أسعار تبدأ من 20 ريالًا / ساعة</span></span>
+    <a class="btn btn-gold trial-wa" href="https://wa.me/201035488021" target="_blank" rel="noopener">احجز الآن</a>
+  </div>
+
+  <script>
+    (function(){
+      var root=document.documentElement;
+      var themeToggle=document.getElementById('themeToggle');
+      themeToggle.addEventListener('click',function(){
+        var isDark=root.getAttribute('data-theme')==='dark' ||
+          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        root.setAttribute('data-theme',isDark?'light':'dark');
+      });
+
+      document.querySelectorAll('.subjects-toggle').forEach(function(button){
+        button.addEventListener('click',function(){
+          var panel=document.getElementById(button.getAttribute('aria-controls'));
+          if(!panel){
+            var card=button.closest('.stage-card');
+            panel=card?card.querySelector('.subjects'):null;
+          }
+          if(!panel)return;
+          var willOpen=!panel.classList.contains('open');
+          panel.classList.toggle('open',willOpen);
+          panel.style.display=willOpen?'flex':'none';
+          panel.setAttribute('aria-hidden',String(!willOpen));
+          button.setAttribute('aria-expanded',String(willOpen));
+          button.textContent=willOpen?'إخفاء المواد':'شوف المواد';
+        });
+      });
+
+      var stages={
+        primary:{label:'ابتدائي',full:'المرحلة الابتدائية',price:20},
+        middle:{label:'متوسط',full:'المرحلة المتوسطة',price:25},
+        high:{label:'ثانوي',full:'المرحلة الثانوية',price:35}
+      };
+      var sessionLabels={1:'حصة واحدة أسبوعيًا',2:'حصتان أسبوعيًا',3:'3 حصص أسبوعيًا',4:'4 حصص أسبوعيًا'};
+      var selectedStage='primary';
+      var selectedSessions=2;
+
+      var summaryText=document.getElementById('summaryText');
+      var hourlyPrice=document.getElementById('hourlyPrice');
+      var monthlySessions=document.getElementById('monthlySessions');
+      var monthlyTotal=document.getElementById('monthlyTotal');
+      var whatsappCalc=document.getElementById('whatsappCalc');
+
+      function updateCalculator(){
+        var stage=stages[selectedStage];
+        var sessionsInMonth=selectedSessions*4;
+        var total=stage.price*sessionsInMonth;
+        summaryText.textContent=stage.label+' · '+sessionLabels[selectedSessions];
+        hourlyPrice.textContent=stage.price+' ريالًا';
+        monthlySessions.textContent=sessionsInMonth+' حصص';
+        monthlyTotal.textContent=total;
+        var message='السلام عليكم، أرغب في الاستفسار عن حصص Next Academy.\n'+
+          'المرحلة: '+stage.full+'\n'+
+          'عدد الحصص: '+sessionLabels[selectedSessions]+'\n'+
+          'سعر الساعة: '+stage.price+' ريالًا\n'+
+          'الإجمالي التقديري لمدة 4 أسابيع: '+total+' ريالًا\n'+
+          'أرغب أيضًا في حجز الحصة التجريبية المجانية.';
+        whatsappCalc.href='https://wa.me/201035488021?text='+encodeURIComponent(message);
+
+        document.querySelectorAll('.stage-choice').forEach(function(button){
+          button.setAttribute('aria-pressed',String(button.dataset.stage===selectedStage));
+        });
+        document.querySelectorAll('.session-choice').forEach(function(button){
+          button.setAttribute('aria-pressed',String(Number(button.dataset.sessions)===selectedSessions));
+        });
+      }
+
+      document.querySelectorAll('.stage-choice').forEach(function(button){
+        button.addEventListener('click',function(){
+          selectedStage=button.dataset.stage;
+          updateCalculator();
+        });
+      });
+      document.querySelectorAll('.session-choice').forEach(function(button){
+        button.addEventListener('click',function(){
+          selectedSessions=Number(button.dataset.sessions);
+          updateCalculator();
+        });
+      });
+      document.querySelectorAll('.calc-stage').forEach(function(button){
+        button.addEventListener('click',function(){
+          selectedStage=button.dataset.stage;
+          updateCalculator();
+          document.getElementById('calculator').scrollIntoView({behavior:'smooth',block:'start'});
+        });
+      });
+
+      var trialMessage='السلام عليكم، أرغب في حجز الحصة التجريبية المجانية في Next Academy. أرجو إفادتي بالمواعيد المتاحة.';
+      document.querySelectorAll('.trial-wa').forEach(function(link){
+        link.href='https://wa.me/201035488021?text='+encodeURIComponent(trialMessage);
+      });
+
+      updateCalculator();
+      document.getElementById('year').textContent=new Date().getFullYear();
+
+      /* ===== Motion layer ===== */
+      var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* Header shadow + scroll progress + sticky bar */
+      var header=document.querySelector('.site-header');
+      var progressBar=document.getElementById('scrollProgress');
+      var stickyCta=document.getElementById('stickyCta');
+      var finalCta=document.querySelector('.final-cta');
+      var nearFinal=false;
+      if(finalCta && 'IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){nearFinal=entries[0].isIntersecting;onScroll();},{threshold:.25}).observe(finalCta);
+      }
+      function onScroll(){
+        var y=window.scrollY||0;
+        var max=document.documentElement.scrollHeight-window.innerHeight;
+        header.classList.toggle('scrolled',y>10);
+        progressBar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+        stickyCta.classList.toggle('show',y>560 && !nearFinal);
+      }
+      window.addEventListener('scroll',onScroll,{passive:true});
+      window.addEventListener('resize',onScroll);
+      onScroll();
+
+      /* Scroll reveal with stagger */
+      if(!reducedMotion && 'IntersectionObserver' in window){
+        root.classList.add('js-anim');
+        var revealEls=document.querySelectorAll('.reveal');
+        revealEls.forEach(function(el,i){el.style.transitionDelay=((i%3)*110)+'ms';});
+        var revealIO=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){entry.target.classList.add('in');revealIO.unobserve(entry.target);}
+          });
+        },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+        revealEls.forEach(function(el){revealIO.observe(el);});
+        /* Safety: never leave content hidden */
+        setTimeout(function(){revealEls.forEach(function(el){el.classList.add('in');});},4500);
+      }
+
+      /* Count-up prices when stage cards appear */
+      function countUp(el,target,dur){
+        if(reducedMotion){el.textContent=target;return;}
+        var start=null;
+        function frame(ts){
+          if(!start)start=ts;
+          var t=Math.min(1,(ts-start)/dur);
+          var eased=1-Math.pow(1-t,3);
+          el.textContent=Math.round(target*eased);
+          if(t<1)requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      if('IntersectionObserver' in window){
+        var priceIO=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              countUp(entry.target,Number(entry.target.textContent)||0,1100);
+              priceIO.unobserve(entry.target);
+            }
+          });
+        },{threshold:.6});
+        document.querySelectorAll('.stage-card .price').forEach(function(el){priceIO.observe(el);});
+      }
+
+      /* Rotating hook line */
+      var hooks=[
+        'لولي الأمر: تقرير واضح بعد كل حصة، تعرف فيه ابنك وصل لفين',
+        'للطالب: شرح على مستواك أنت، من غير ضغط ومن غير إحراج',
+        'قبل الاختبار: تدريب ومراجعة منظمة على أسئلة المنهج',
+        'ابدأ بحصة تجريبية مجانية، وقرّر بعدها على مهلك'
+      ];
+      var hookText=document.getElementById('hookText');
+      var hookDots=document.getElementById('hookDots');
+      var hookIdx=0,hookTimer=null;
+      hooks.forEach(function(_,i){
+        var b=document.createElement('button');
+        b.type='button';
+        b.setAttribute('aria-label','عرض الميزة رقم '+(i+1));
+        b.setAttribute('aria-current',String(i===0));
+        b.innerHTML='<i></i>';
+        b.addEventListener('click',function(){showHook(i);restartHook();});
+        hookDots.appendChild(b);
+      });
+      function showHook(i){
+        hookIdx=i;
+        hookText.classList.add('swap');
+        setTimeout(function(){
+          hookText.textContent=hooks[i];
+          hookText.classList.remove('swap');
+        },reducedMotion?0:320);
+        hookDots.querySelectorAll('button').forEach(function(b,j){
+          b.setAttribute('aria-current',String(j===i));
+        });
+      }
+      function restartHook(){
+        if(reducedMotion)return;
+        clearInterval(hookTimer);
+        hookTimer=setInterval(function(){showHook((hookIdx+1)%hooks.length);},4200);
+      }
+      restartHook();
+
+      /* Live board: lessons auto-cycle like a real class */
+      var frac=function(n,d){return '<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>';};
+      var lessons=[
+        {label:'رياضيات · السبورة التفاعلية',title:'جمع الكسور خطوة بخطوة',
+         eq:frac(3,4)+' + '+frac(1,4)+' = <b>1</b>',
+         note:'شرح مباشر وتدريب فوري، مع تصحيح الإجابة في نفس اللحظة.',
+         chatT:'أحسنت!',chat:'جرّب المسألة التالية بنفس الطريقة.'},
+        {label:'رياضيات · السبورة التفاعلية',title:'حل المعادلات ببساطة',
+         eq:'x + 5 = 12 &nbsp;→&nbsp; x = <b>7</b>',
+         note:'ننقل العدد للطرف الثاني ونغيّر إشارته، خطوة واحدة في كل مرة.',
+         chatT:'ممتاز!',chat:'لاحظت إزاي الإشارة اتغيّرت؟ دي أهم خطوة.'},
+        {label:'علوم · السبورة التفاعلية',title:'قانون السرعة وتطبيقه',
+         eq:'v = d ÷ t = 100 ÷ 5 = <b>20</b>',
+         note:'نربط القانون بمثال من الحياة، ثم نتدرب على أسئلة الاختبار.',
+         chatT:'تمام كده!',chat:'لو المسافة اتغيّرت، السرعة هتتغيّر إزاي؟'},
+        {label:'إنجليزي · السبورة التفاعلية',title:'Present Simple في جملة',
+         eq:'He play<b>s</b> football every day.',
+         note:'نضيف s مع he وshe وit، ونتدرب بصوت عالٍ مع المدرس.',
+         chatT:'Great job!',chat:'جرّب تقول جملة عن نفسك بنفس القاعدة.'}
+      ];
+      var boardEls=['boardLabel','boardTitle','boardEq','boardNote'].map(function(id){return document.getElementById(id);});
+      var chatCard=document.getElementById('chatCard');
+      var boardProgress=document.getElementById('boardProgress');
+      var boardDots=document.getElementById('boardDots');
+      var lessonIdx=0,lessonTimer=null,boardVisible=true,boardHovered=false;
+      var LESSON_MS=5200;
+      lessons.forEach(function(_,i){
+        var d=document.createElement('i');
+        if(i===0)d.className='on';
+        boardDots.appendChild(d);
+      });
+      function renderLesson(i){
+        var L=lessons[i];
+        boardEls[0].textContent=L.label;
+        boardEls[1].textContent=L.title;
+        boardEls[2].innerHTML=L.eq;
+        boardEls[2].classList.toggle('long',boardEls[2].textContent.length>20);
+        boardEls[3].textContent=L.note;
+        document.getElementById('chatTitle').textContent=L.chatT;
+        document.getElementById('chatText').textContent=L.chat;
+        boardDots.querySelectorAll('i').forEach(function(d,j){d.classList.toggle('on',j===i);});
+      }
+      function runProgress(){
+        boardProgress.style.transition='none';
+        boardProgress.style.width='0%';
+        void boardProgress.offsetWidth;
+        if(reducedMotion){boardProgress.style.width='100%';return;}
+        boardProgress.style.transition='width '+LESSON_MS+'ms linear';
+        boardProgress.style.width='100%';
+      }
+      function nextLesson(){
+        lessonIdx=(lessonIdx+1)%lessons.length;
+        boardEls.concat([chatCard]).forEach(function(el){el.classList.add('swap');});
+        setTimeout(function(){
+          renderLesson(lessonIdx);
+          boardEls.concat([chatCard]).forEach(function(el){el.classList.remove('swap');});
+          runProgress();
+        },reducedMotion?0:380);
+      }
+      function startLessons(){
+        if(reducedMotion||lessonTimer||!boardVisible||boardHovered||document.hidden)return;
+        runProgress();
+        lessonTimer=setInterval(nextLesson,LESSON_MS);
+      }
+      function stopLessons(){
+        clearInterval(lessonTimer);lessonTimer=null;
+        var w=getComputedStyle(boardProgress).width;
+        boardProgress.style.transition='none';
+        boardProgress.style.width=w;
+      }
+      var scene=document.querySelector('.zoom-scene');
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          boardVisible=entries[0].isIntersecting;
+          if(boardVisible)startLessons();else stopLessons();
+        },{threshold:.25}).observe(scene);
+      }else{startLessons();}
+      scene.addEventListener('mouseenter',function(){boardHovered=true;stopLessons();});
+      scene.addEventListener('mouseleave',function(){boardHovered=false;startLessons();});
+      scene.addEventListener('focusin',function(){boardHovered=true;stopLessons();});
+      scene.addEventListener('focusout',function(){boardHovered=false;startLessons();});
+      document.addEventListener('visibilitychange',function(){
+        if(document.hidden)stopLessons();else startLessons();
+      });
+
+      /* Class timer counting up while hero is on screen */
+      var timerEl=document.getElementById('classTimer');
+      var elapsed=0;
+      setInterval(function(){
+        if(!boardVisible||document.hidden)return;
+        elapsed++;
+        var m=String(Math.floor(elapsed/60)).padStart(2,'0');
+        var sec=String(elapsed%60).padStart(2,'0');
+        timerEl.textContent=m+':'+sec;
+      },1000);
+
+      /* 3D tilt on the Zoom window (desktop pointers only) */
+      if(finePointer && !reducedMotion){
+        var zoomWindow=document.querySelector('.zoom-window');
+        scene.addEventListener('mousemove',function(e){
+          var r=scene.getBoundingClientRect();
+          var x=(e.clientX-r.left)/r.width-.5;
+          var y=(e.clientY-r.top)/r.height-.5;
+          zoomWindow.style.transform='perspective(1100px) rotateY('+(x*-7)+'deg) rotateX('+(y*6)+'deg)';
+        });
+        scene.addEventListener('mouseleave',function(){
+          zoomWindow.style.transform='rotate(-.4deg)';
+        });
+      }
+
+      /* Steps auto-highlight in sequence */
+      var stepItems=document.querySelectorAll('.steps li');
+      var stepIdx=0,stepTimer=null;
+      function cycleSteps(){
+        stepItems.forEach(function(li,j){li.classList.toggle('active',j===stepIdx);});
+        stepIdx=(stepIdx+1)%stepItems.length;
+      }
+      if(stepItems.length && !reducedMotion && 'IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          if(entries[0].isIntersecting){
+            if(!stepTimer){cycleSteps();stepTimer=setInterval(cycleSteps,1900);}
+          }else{
+            clearInterval(stepTimer);stepTimer=null;
+            stepItems.forEach(function(li){li.classList.remove('active');});
+          }
+        },{threshold:.35}).observe(document.querySelector('.steps-card'));
+      }
+
+      /* Animated calculator total */
+      var totalEl=document.querySelector('.total');
+      var shownTotal=Number(monthlyTotal.textContent)||0;
+      var origUpdate=updateCalculator;
+      updateCalculator=function(){
+        origUpdate();
+        var target=Number(monthlyTotal.textContent)||0;
+        if(reducedMotion||target===shownTotal){shownTotal=target;return;}
+        var from=shownTotal,start=null;
+        totalEl.classList.remove('pop');void totalEl.offsetWidth;totalEl.classList.add('pop');
+        function frame(ts){
+          if(!start)start=ts;
+          var t=Math.min(1,(ts-start)/550);
+          var eased=1-Math.pow(1-t,3);
+          monthlyTotal.textContent=Math.round(from+(target-from)*eased);
+          if(t<1)requestAnimationFrame(frame);else shownTotal=target;
+        }
+        requestAnimationFrame(frame);
+      };
+
+    })();
+  </script>
+
+  <style>
+    .footer-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+    .footer-links a{color:inherit;text-decoration:none;font-size:.92rem;opacity:.85}
+    .footer-links a:hover{opacity:1;text-decoration:underline}
+    @media (max-width:560px){
+      .price-chip{position:relative;inset:auto;top:auto;transform:none;display:inline-block;margin:0 0 10px;animation:none;font-size:.9rem}
+    }
+  </style>
+
+<script>
+  (function () {
+    var numEl = document.querySelector("[data-mats-count]");
+    var listEl = document.getElementById("homeMats");
+    if (!numEl && !listEl) return;
+    function ar(n){return String(n).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d];});}
+    function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    fetch("materials-data.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!d.files||!d.files.length) return;
+      var subs=d.subjects||[];
+      function label(k){for(var i=0;i<subs.length;i++){if(subs[i].key===k)return subs[i].label||k;}return k;}
+      var files=d.files.slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+      if(numEl) numEl.textContent=ar(files.length);
+      if(listEl) listEl.innerHTML=files.slice(0,3).map(function(f,i){
+        var badge=i===0?'<span style="background:#e9b949;color:#2a1d04;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:800;margin-inline-end:6px">ملزمة اليوم</span>':'';
+        return '<li style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px">'+badge+
+          '<b style="display:block">'+esc(f.title)+'</b><span style="opacity:.8;font-size:.86rem">'+esc(label(f.subject)+" · "+f.grade)+'</span></li>';
+      }).join("");
+    }).catch(function(){});
+  })();
+</script>
+</body>
+</html>
