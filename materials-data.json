@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "social-mutawassit-2-t1-umawiya",
+      "stage": "middle",
+      "grade": "الثاني المتوسط",
+      "subject": "social",
+      "title": "الوحدة الأولى: الدولة الأموية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/social-mutawassit-2-t1-umawiya.pdf",
+      "date": "2026-12-24"
+    },
     {
       "id": "arabic-thanawi-1-t1-unit1-jumla-arabia",
       "stage": "high",
