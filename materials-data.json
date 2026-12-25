@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "math-thanawi-1-t1-parallel-perpendicular",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "math",
+      "title": "الفصل الثاني: التوازي والتعامد",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/math-thanawi-1-t1-parallel-perpendicular.pdf",
+      "date": "2026-12-25"
+    },
     {
       "id": "social-mutawassit-2-t1-umawiya",
       "stage": "middle",
