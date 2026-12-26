@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "science-mutawassit-3-t1-cell-activities",
+      "stage": "middle",
+      "grade": "الثالث المتوسط",
+      "subject": "science",
+      "title": "الوحدة الثانية: أسس الحياة — الفصل الثالث: أنشطة في الخلية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/science-mutawassit-3-t1-cell-activities.pdf",
+      "date": "2026-12-26"
+    },
     {
       "id": "math-thanawi-1-t1-parallel-perpendicular",
       "stage": "high",
