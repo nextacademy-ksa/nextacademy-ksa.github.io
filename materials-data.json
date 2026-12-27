@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "arabic-mutawassit-3-t1-unit1-rights",
+      "stage": "middle",
+      "grade": "الثالث المتوسط",
+      "subject": "arabic",
+      "title": "الوحدة الأولى: حقوق وواجبات",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/arabic-mutawassit-3-t1-unit1-rights.pdf",
+      "date": "2026-12-27"
+    },
     {
       "id": "science-mutawassit-3-t1-cell-activities",
       "stage": "middle",
