@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "chem-thanawi-2-t1-electrons-in-atoms",
+      "stage": "high",
+      "grade": "الثاني الثانوي",
+      "subject": "chemistry",
+      "title": "الفصل الأول: الإلكترونات في الذرات",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/chem-thanawi-2-t1-electrons-in-atoms.pdf",
+      "date": "2026-12-28"
+    },
     {
       "id": "arabic-mutawassit-3-t1-unit1-rights",
       "stage": "middle",
