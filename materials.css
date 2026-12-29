@@ -368,3 +368,6 @@ html[data-theme="dark"] .aca-call__err { color: #f2a3a3; }
 html[data-theme="dark"] .aca-tr-hero { background: radial-gradient(120% 130% at 100% 0%, rgba(212, 175, 55, .18), transparent 55%), linear-gradient(160deg, #0d1a33, #16294a 60%, #0d1a33); }
 html[data-theme="dark"] .aca-tr-list li { color: var(--ds-foreground-1); }
 
+
+/* phone numbers must never split across lines */
+.aca-foot .aca-foot__contact a, .aca-foot .aca-foot__contact a span { white-space: nowrap; }
