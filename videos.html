@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 110px;text-align:center;c
 <main class="wrap" id="videos">
   <section class="featured" aria-label="أول فيديو">
     <div class="thumb" id="featuredThumb" role="button" tabindex="0" aria-label="تشغيل أول فيديو: جمع الكسور">
-      <img src="assets/videos/featured.jpg" alt="">
+      <img src="media/videos-featured.jpg" alt="">
       <span class="stage">أول تجربة ⭐</span><span class="dur">0:15</span>
       <span class="play"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></span>
       <span class="hook">استنّى… <em>هتغلط هنا!</em></span>
@@ -233,11 +233,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 110px;text-align:center;c
 <script>
 // بيانات العينة — عند الاعتماد يُستبدل src بمعرّف فيديو يوتيوب Unlisted (youtubeId)
 const VIDEOS=[
- {id:2,hook:'الخفاش <em>طائر؟</em>',title:'تنوع الحياة: تصنيف الكائنات الحية',stage:'ابتدائي',subject:'علوم',grade:'الخامس الابتدائي',dur:'0:11',poster:'assets/videos/v2.jpg',src:'assets/videos/v2.mp4',youtubeId:''},
- {id:3,hook:'معادلة <em>بخطوة!</em>',title:'حل معادلة من خطوة واحدة',stage:'متوسط',subject:'رياضيات',grade:'الأول المتوسط',dur:'0:12',poster:'assets/videos/v3.jpg',src:'assets/videos/v3.mp4',youtubeId:''},
- {id:4,hook:'went <em>ليه؟</em>',title:'الماضي البسيط: أفعال شاذة مهمة',stage:'متوسط',subject:'إنجليزي',grade:'الثاني المتوسط',dur:'0:12',poster:'assets/videos/v4.jpg',src:'assets/videos/v4.mp4',youtubeId:''},
- {id:5,hook:'سرعتك <em>كام؟</em>',title:'السرعة المتوسطة بمثال سريع',stage:'ثانوي',subject:'فيزياء',grade:'الأول الثانوي',dur:'0:12',poster:'assets/videos/v5.jpg',src:'assets/videos/v5.mp4',youtubeId:''},
- {id:6,hook:'جوّه <em>الذرة!</em>',title:'تركيب الذرة من الداخل',stage:'ثانوي',subject:'كيمياء',grade:'الأول الثانوي',dur:'0:12',poster:'assets/videos/v6.jpg',src:'assets/videos/v6.mp4',youtubeId:''},
+ {id:2,hook:'الخفاش <em>طائر؟</em>',title:'تنوع الحياة: تصنيف الكائنات الحية',stage:'ابتدائي',subject:'علوم',grade:'الخامس الابتدائي',dur:'0:11',poster:'media/videos-v2.jpg',src:'media/videos-v2.mp4',youtubeId:''},
+ {id:3,hook:'معادلة <em>بخطوة!</em>',title:'حل معادلة من خطوة واحدة',stage:'متوسط',subject:'رياضيات',grade:'الأول المتوسط',dur:'0:12',poster:'media/videos-v3.jpg',src:'media/videos-v3.mp4',youtubeId:''},
+ {id:4,hook:'went <em>ليه؟</em>',title:'الماضي البسيط: أفعال شاذة مهمة',stage:'متوسط',subject:'إنجليزي',grade:'الثاني المتوسط',dur:'0:12',poster:'media/videos-v4.jpg',src:'media/videos-v4.mp4',youtubeId:''},
+ {id:5,hook:'سرعتك <em>كام؟</em>',title:'السرعة المتوسطة بمثال سريع',stage:'ثانوي',subject:'فيزياء',grade:'الأول الثانوي',dur:'0:12',poster:'media/videos-v5.jpg',src:'media/videos-v5.mp4',youtubeId:''},
+ {id:6,hook:'جوّه <em>الذرة!</em>',title:'تركيب الذرة من الداخل',stage:'ثانوي',subject:'كيمياء',grade:'الأول الثانوي',dur:'0:12',poster:'media/videos-v6.jpg',src:'media/videos-v6.mp4',youtubeId:''},
 ];
 const grid=document.getElementById('grid'),count=document.getElementById('count'),empty=document.getElementById('empty');
 let stage='all',subject='all',query='';
@@ -296,7 +296,7 @@ document.querySelectorAll('.tthumb').forEach(t=>{
  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 });
 const ft=document.getElementById('featuredThumb');
-function playFeatured(){if(ft.dataset.playing)return;ft.dataset.playing=1;ft.innerHTML='<video src="assets/videos/featured.mp4" poster="assets/videos/featured.jpg" controls preload="none" playsinline controlsList="nodownload"></video>';}
+function playFeatured(){if(ft.dataset.playing)return;ft.dataset.playing=1;ft.innerHTML='<video src="media/videos-featured.mp4" poster="media/videos-featured.jpg" controls preload="none" playsinline controlsList="nodownload"></video>';}
 ft.addEventListener('click',playFeatured);
 ft.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playFeatured()}});
 </script>
