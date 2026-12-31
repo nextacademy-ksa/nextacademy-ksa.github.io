@@ -1093,7 +1093,7 @@
         </div>
       </div>
       <div class="copyright">
-        <span>© <span id="year">2026</span> Next Academy — نكست أكاديمي</span>
+        <span>© <span id="year">٢٠٢٦</span> نكست أكاديمي · جميع الحقوق محفوظة</span>
         <span>مناهج سعودية · حصص فردية عبر Zoom</span>
       </div>
     </div>
@@ -1254,7 +1254,7 @@
       });
 
       updateCalculator();
-      document.getElementById('year').textContent=new Date().getFullYear();
+      document.getElementById('year').textContent=String(new Date().getFullYear()).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
 
       /* ===== Motion layer ===== */
       var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
