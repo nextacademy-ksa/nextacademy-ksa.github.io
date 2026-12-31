@@ -7,7 +7,7 @@
 window.ACADEMY_SOCIAL = {
     youtube:  'https://www.youtube.com/@raouf_academy',
     tiktok:   'https://www.tiktok.com/@nextacademy_ksa',
-    x:        'https://x.com/raouf_academy',
+    x:        '',
     facebook: 'https://www.facebook.com/profile.php?id=61582757079249'
 };
 
